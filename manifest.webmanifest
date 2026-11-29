@@ -1,24 +1,37 @@
 {
-  "name": "מדריך באקו",
-  "short_name": "Baku",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f766e",
-  "lang": "he",
-  "dir": "rtl",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+ "id": "/Baku",
+ "name": "באקו, אזרבייג׳ן – מידע למטייל",
+ "short_name": "באקו",
+ "description": "באקו, אזרבייג׳ן – מידע למטייל",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "he",
+ "dir": "rtl",
+ "theme_color": "#0ea5e9",
+ "background_color": "#fff8ec",
+ "categories": [
+  "travel"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
 }
