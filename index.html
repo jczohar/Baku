@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="באקו">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<style>.irow{display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.irow span{color:var(--mut);flex:none;max-width:42%}.irow b{text-align:right;font-weight:600}.inote{font-size:.78rem;color:var(--mut);padding:2px 0 6px}.iair{padding:6px 0;border-bottom:1px solid var(--line)}.ibody{padding:4px 2px}.srcl{padding-inline-start:18px}.srcl li{margin:4px 0}.srcl small{color:var(--mut)}.note,.inote,.irow b{white-space:pre-line}</style><style>/* required styles */
+<style>.wclock{position:absolute;left:8px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:center;background:transparent;color:#4a2310;padding:0 6px;line-height:1.1;z-index:2;pointer-events:none}.wclock b{font-size:1.4rem;font-weight:800;letter-spacing:1px;display:block;direction:ltr;white-space:nowrap}.wclock .wcic{font-size:.8rem;margin-inline-end:3px;font-weight:400;vertical-align:middle}.wclock small{font-size:.62rem;font-weight:700;opacity:.9;white-space:nowrap}#weather .wnow{position:relative;padding-left:96px}#weather{position:relative}.aircard{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--card)}.aircard h4{margin:0 0 6px}.aircard h4 small{font-weight:500;opacity:.75}.atab{width:100%;border-collapse:collapse}.atab th,.atab td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top;font-size:.85rem}.alist{margin:4px 0 6px;padding-inline-start:18px}.alist li{margin:3px 0}.pkrow.on{background:#e8f5e9;border-color:#2e7d32}.minebox{border:1.5px dashed var(--line);border-radius:12px;padding:8px;margin:6px 0}.pickday{padding:6px 0;border-bottom:1px solid var(--line)}.pickday:last-child{border-bottom:0}.chip.pk b{cursor:pointer;margin-inline-start:4px}.htitle h1{white-space:normal;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;line-height:1.15}.htitle .cn{font-size:1.18rem;font-weight:900}.htitle .cs{opacity:.7}.htitle .cx{font-size:.8rem;font-weight:600;opacity:.92}.htitle .ct{flex-basis:100%;font-size:.68rem;font-weight:500;opacity:.85}.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;padding:9px 6px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}.flash{animation:fl 1.5s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:none}}html.dark{filter:invert(.92) hue-rotate(180deg);background:#111}html.dark img,html.dark video,html.dark .leaflet-container,html.dark .emb,html.dark iframe{filter:invert(1) hue-rotate(180deg)}@media (hover:hover) and (pointer:fine){html #tabs{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.55) transparent}html #tabs::-webkit-scrollbar{display:block;height:6px}html #tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.55);border-radius:3px}html #tabs::-webkit-scrollbar-track{background:transparent}}.irow{display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.irow span{color:var(--mut);flex:none;max-width:42%}.irow b{text-align:right;font-weight:600}.inote{font-size:.78rem;color:var(--mut);padding:2px 0 6px}.iair{padding:6px 0;border-bottom:1px solid var(--line)}.ibody{padding:4px 2px}.srcl{padding-inline-start:18px}.srcl li{margin:4px 0}.srcl small{color:var(--mut)}.note,.inote,.irow b{white-space:pre-line}</style><style>/* required styles */
 
 .leaflet-pane,
 .leaflet-tile,
@@ -877,17 +877,17 @@ input,select,textarea{font:inherit;color:var(--ink)}
 <header id="top">
  <div class="hrow">
   <img class="emb" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZWE1ZTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iMjU2IiB5PSIzMDAiIGZvbnQtc2l6ZT0iMjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn4em8J+HvzwvdGV4dD48dGV4dCB4PSIyNTYiIHk9IjQ1MCIgZm9udC1zaXplPSI3NiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPkJha3U8L3RleHQ+PC9zdmc+" alt="סמל באקו">
-  <div class="htitle"><h1>באקו, אזרבייג׳ן – מידע למטייל</h1><div class="creator">יוצר: <b>יעקב זוהר</b></div></div>
+  <div class="htitle"><h1><span class="cn">באקו</span><span class="cs"> | </span><span class="cx" dir="auto">Baku | Bakı</span><span class="ct">מידע למטייל · אזרבייג׳ן</span></h1><div class="creator">יוצר: <b>יעקב זוהר</b></div></div>
   <button class="hbtn" id="instBtn" data-act="install" hidden>📲 התקנה</button>
   <button class="hbtn" id="fxchip" data-act="tab" data-k="alerts" aria-label="שער AZN">₼ → ₪</button>
-  <button class="hbtn" id="refBtn" data-act="refresh" aria-label="רענון מידע" title="רענון תחזית, שער והמלצות">⟳</button>
+  <button class="hbtn" id="themeBtn" data-act="theme" aria-label="מצב יום/לילה">🌙</button><button class="hbtn" id="refBtn" data-act="refresh" aria-label="רענון מידע" title="רענון תחזית, שער והמלצות">⟳</button>
  </div>
  <nav id="tabs" aria-label="תפריט"></nav>
 </header>
 <div id="weather"></div>
 <button id="todayBtn" data-act="today">🧭 מה עושים היום?</button>
 <main id="view"></main>
-<footer id="foot">יוצר: <b>יעקב זוהר</b><br>מדריך המטייל — באקו · גרסה 20261129-02</footer>
+<footer id="foot">יוצר: <b>יעקב זוהר</b><br>מדריך המטייל — באקו · גרסה 20261208-02<br><button class="btn sm ghost" data-act="hardreload" style="margin-top:6px">⟲ טעינת הגרסה העדכנית</button></footer>
 <div id="modal" role="dialog" aria-modal="true"></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -897,8 +897,8 @@ input,select,textarea{font:inherit;color:var(--ink)}
 //# sourceMappingURL=leaflet.js.map</script>
 <script>
 'use strict';
-const VERSION="20261129-02";
-const CFG={"key":"baku","he":"באקו","en":"Baku","local":"Bakı","countryHe":"אזרבייג׳ן","countryEn":"Azerbaijan","flag":"🇦🇿","color":"#0ea5e9","color2":"#f59e0b","city":{"lat":40.3656,"lng":49.8349,"z":13},"center":[40.3656,49.8349],"centerHe":"כיכר המזרקות","centerEn":"Fountain Square","tz":"Asia/Baku","cur":"AZN","sym":"₼","dial":"994","langName":"אזרית","speechLang":"az-AZ","orthodox":0,"easter":[],"holidays":{"01-01":"ראש השנה האזרחי","01-02":"ראש השנה האזרחי","03-08":"יום האישה","03-20":"נובורוז","03-21":"נובורוז","03-22":"נובורוז","03-23":"נובורוז","03-24":"נובורוז","05-09":"יום הניצחון","05-28":"יום הרפובליקה","06-15":"יום ההצלה הלאומי","06-26":"יום הכוחות המזוינים","11-08":"יום הניצחון (1944-2020)","11-09":"יום הדגל","12-31":"יום סולידריות עולמית של אזרים"},"subs":{"sites":{"old":"old","sea":"sea","center":"center","hill":"hill","hac":"hac","out":"out"},"hotels":{"1":"1 כוכב","2":"2 כוכבים","3":"3 כוכבים","4":"4 כוכבים","5":"5 כוכבים"},"restaurants":{},"food":{},"shopping":{},"markets":{},"lodging":{},"transport":{"metro":"מטרו","tickets":"כרטיסים","train":"רכבות"},"events":{}},"emoji":{"sites":{},"hotels":{"4":"🏩","5":"🏨"},"restaurants":{},"shopping":{},"markets":{},"events":{}},"nightSub":null,"nightLabel":"חיי לילה ובילוי","nightNote":"ערב בילוי","weekendNote":"סוף שבוע: כדאי להזמין מקומות לערב מראש. ללוחמי שבת: ראו מורשת יהודית וכשרות בלשונית \"טיפים\".","hillNote":"","metroFare":"מחירי כרטיסים — בלשונית \"תחבורה\"","numbers":"","strikeNote":"בבאקו יש לעיתים שביתות והפרעות בתחבורה הציבורית. בדקו באתרי חברות התחבורה לפני נסיעה חשובה (כמו הגעה לשדה).","moneyTips":["המטבע: AZN (₼). השער החי מופיע בלשונית \"התראות ומטבע\".","כרטיס אשראי נטול מגע מקובל כמעט בכל מקום; החזיקו מעט מזומן לשווקים ולמקומות קטנים.","כשמבקשים לחייב במטבע אחר (DCC) — בחרו תמיד את המטבע המקומי, לא שקלים.","להימנע מחלפנים בשדה ובאזורי תיירות עמוסים — השער שם גרוע."],"notes":{"restaurants":"<div class=\"note\">רמות המחיר מסומנות בסמל המטבע המקומי (כמה שיותר סמלים — יקר יותר). בדקו שעות פתיחה והזמינו מראש במקומות פופולריים.</div>","food":"<div class=\"note\">שימו לב: מנות רבות מכילות בשר או מוצרי חלב; בקשו רכיבים לפני ההזמנה, ובדקו כשרות/צמחונות במקום.</div>","shopping":"<div class=\"note\">ייתכן החזר מס (Tax Free) לתיירים בחנויות מסוימות — בקשו טופס בקופה ושמרו חשבונית; התנאים משתנים לפי מדינה.</div>","lodging":"<div class=\"note\">בחרו לינה לפי קרבה לתחבורה ציבורית. ייתכן מס תיירות שמשולם במקום או בהזמנה.</div>","events":"<div class=\"note\">תאריכי אירועים עשויים להשתנות — ודאו באתר הרשמי לפני התכנון.</div>"},"metroSummary":"4 קווים, 27 תחנות","version":"20261129-02"};
+const VERSION="20261208-02";
+const CFG={"key":"baku","he":"באקו","en":"Baku","local":"Bakı","countryHe":"אזרבייג׳ן","countryEn":"Azerbaijan","flag":"🇦🇿","color":"#0ea5e9","color2":"#f59e0b","city":{"lat":40.3656,"lng":49.8349,"z":13},"center":[40.3656,49.8349],"centerHe":"כיכר המזרקות","centerEn":"Fountain Square","tz":"Asia/Baku","cur":"AZN","sym":"₼","dial":"994","langName":"אזרית","speechLang":"az-AZ","orthodox":0,"easter":[],"holidays":{"01-01":"ראש השנה האזרחי","01-02":"ראש השנה האזרחי","03-08":"יום האישה","03-20":"נובורוז","03-21":"נובורוז","03-22":"נובורוז","03-23":"נובורוז","03-24":"נובורוז","05-09":"יום הניצחון","05-28":"יום הרפובליקה","06-15":"יום ההצלה הלאומי","06-26":"יום הכוחות המזוינים","11-08":"יום הניצחון (1944-2020)","11-09":"יום הדגל","12-31":"יום סולידריות עולמית של אזרים"},"subs":{"sites":{"old":"old","sea":"sea","center":"center","hill":"hill","hac":"hac","out":"out"},"hotels":{"1":"1 כוכב","2":"2 כוכבים","3":"3 כוכבים","4":"4 כוכבים","5":"5 כוכבים"},"restaurants":{},"food":{},"shopping":{},"markets":{},"lodging":{},"transport":{"metro":"מטרו","tickets":"כרטיסים","train":"רכבות"},"events":{}},"emoji":{"sites":{},"hotels":{"4":"🏩","5":"🏨"},"restaurants":{},"shopping":{},"markets":{},"events":{}},"nightSub":null,"nightLabel":"חיי לילה ובילוי","nightNote":"ערב בילוי","weekendNote":"סוף שבוע: כדאי להזמין מקומות לערב מראש. ללוחמי שבת: ראו מורשת יהודית וכשרות בלשונית \"טיפים\".","hillNote":"","metroFare":"מחירי כרטיסים — בלשונית \"תחבורה\"","numbers":"","strikeNote":"בבאקו יש לעיתים שביתות והפרעות בתחבורה הציבורית. בדקו באתרי חברות התחבורה לפני נסיעה חשובה (כמו הגעה לשדה).","moneyTips":["המטבע: AZN (₼). השער החי מופיע בלשונית \"התראות ומטבע\".","כרטיס אשראי נטול מגע מקובל כמעט בכל מקום; החזיקו מעט מזומן לשווקים ולמקומות קטנים.","כשמבקשים לחייב במטבע אחר (DCC) — בחרו תמיד את המטבע המקומי, לא שקלים.","להימנע מחלפנים בשדה ובאזורי תיירות עמוסים — השער שם גרוע."],"notes":{"restaurants":"<div class=\"note\">רמות המחיר מסומנות בסמל המטבע המקומי (כמה שיותר סמלים — יקר יותר). בדקו שעות פתיחה והזמינו מראש במקומות פופולריים.</div>","food":"<div class=\"note\">שימו לב: מנות רבות מכילות בשר או מוצרי חלב; בקשו רכיבים לפני ההזמנה, ובדקו כשרות/צמחונות במקום.</div>","shopping":"<div class=\"note\">ייתכן החזר מס (Tax Free) לתיירים בחנויות מסוימות — בקשו טופס בקופה ושמרו חשבונית; התנאים משתנים לפי מדינה.</div>","lodging":"<div class=\"note\">בחרו לינה לפי קרבה לתחבורה ציבורית. ייתכן מס תיירות שמשולם במקום או בהזמנה.</div>","events":"<div class=\"note\">תאריכי אירועים עשויים להשתנות — ודאו באתר הרשמי לפני התכנון.</div>"},"metroSummary":"4 קווים, 27 תחנות","version":"20261208-02"};
 const KEY=CFG.key, TZ=CFG.tz, CITY=CFG.city;
 const CCY=CFG.cur, SYM=CFG.sym, NIGHT=CFG.nightSub||null;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -972,7 +972,11 @@ async function loadWeather(force){
 }
 function wxDay(iso){if(!WX||!WX.daily)return null;const i=WX.daily.time.indexOf(iso);if(i<0)return null;const d=WX.daily;return{code:d.weather_code[i],max:d.temperature_2m_max[i],min:d.temperature_2m_min[i],rain:d.precipitation_probability_max[i],wind:d.wind_speed_10m_max[i],uv:d.uv_index_max[i],sunrise:d.sunrise[i],sunset:d.sunset[i]}}
 function wxChip(iso){const w=wxDay(iso);if(!w)return '<span class="wxchip none" title="התחזית זמינה עד 16 ימים קדימה">☁️ אין עדיין תחזית</span>';const [ic,tx]=WMO(w.code);return `<span class="wxchip" title="${esc(tx)}">${ic} ${Math.round(w.max)}°/${Math.round(w.min)}° · 💧${w.rain==null?'–':w.rain}%</span>`}
-function renderWeather(){
+function localClock(){try{return new Intl.DateTimeFormat('he-IL',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){return ''}}
+function paintClock(){const w=$('#weather');if(!w)return;const el=w.querySelector('.wnow')||w;let c=$('#wclock');if(c&&c.parentNode!==el){c.remove();c=null}if(!c){c=document.createElement('div');c.id='wclock';c.className='wclock';c.title='השעה ב'+CFG.he+' (ובישראל)';el.appendChild(c)}let il='';try{il=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){}c.innerHTML='<b><span class="wcic">🕒</span>'+localClock()+'</b><small>בישראל '+il+'</small>'}
+setInterval(()=>{try{paintClock()}catch(e){}},15000);
+function renderWeather(){_renderWeather();paintClock()}
+function _renderWeather(){
   const el=$('#weather');if(!el)return;
   if(!WX){el.innerHTML='<div class="wx-empty">🌤️ התחזית לא זמינה כרגע (אין חיבור לאינטרנט). לחצו על ⟳ לרענון.</div>';return}
   const cur=WX.current,[ic,tx]=WMO(cur.weather_code);const t0=todayISO();
@@ -1091,7 +1095,7 @@ const EVENTS=[];
 const METRO={"lines":{"red":{"he":"קו אדום (M1)","pt":"","color":"#E30613","a":"Icheri Sheher","b":"Hazi Aslanov","st":["Icheri Sheher","Sahil","28 May","Ganjlik","Nariman Narimanov","Ulduz","Koroglu","Gara Garayev","Neftchilar","Khalglar Dostlugu","Ahmedli","Hazi Aslanov"]},"green":{"he":"קו ירוק (M2)","pt":"","color":"#00A651","a":"Darnagul","b":"Nizami Ganjavi","st":["Darnagul","Azadliq prospekti","Nasimi","Memar Ajami","20 Yanvar","Inshaatchilar","Elmler Akademiyasi","Nizami Ganjavi"]},"shuttle":{"he":"הסעה: ג'אפר ג'אבארלי – חטאי","pt":"","color":"#00A651","a":"Jafar Jabbarly","b":"Shah Ismail Khatai","st":["Jafar Jabbarly","Shah Ismail Khatai"]},"purple":{"he":"קו סגול (M3)","pt":"","color":"#7B3F98","a":"Khojasan","b":"8 Noyabr","st":["Khojasan","Avtovagzal","Memar Ajami","8 Noyabr"]}},"coords":{"Icheri Sheher":[40.365965,49.831645],"Sahil":[40.371704,49.844032],"28 May":[40.382612,49.846795],"Ganjlik":[40.400491,49.851543],"Nariman Narimanov":[40.40283,49.87068],"Ulduz":[40.414855,49.891437],"Koroglu":[40.420657,49.918043],"Gara Garayev":[40.417764,49.932149],"Neftchilar":[40.408991,49.9439],"Khalglar Dostlugu":[40.397645,49.952458],"Ahmedli":[40.385813,49.954533],"Hazi Aslanov":[40.373049,49.953501],"Darnagul":[40.42536,49.861895],"Azadliq prospekti":[40.42585,49.841743],"Nasimi":[40.424429,49.825138],"Memar Ajami":[40.41051,49.815453],"20 Yanvar":[40.404011,49.807811],"Inshaatchilar":[40.388729,49.803161],"Elmler Akademiyasi":[40.375069,49.815098],"Nizami Ganjavi":[40.379188,49.829815],"Jafar Jabbarly":[40.379554,49.849199],"Shah Ismail Khatai":[40.383086,49.871954],"Khojasan":[40.421425,49.778898],"Avtovagzal":[40.421432,49.795028],"8 Noyabr":[40.401874,49.820887]},"he":{"Icheri Sheher":"איצ'רי שהר","Sahil":"סאחיל","28 May":"28 מאי","Ganjlik":"גאנג'ליק","Nariman Narimanov":"נריאמן נריאמנוב","Ulduz":"אולדוז","Koroglu":"קוראוגלו","Gara Garayev":"קארה קארייב","Neftchilar":"נפטצ'ילאר","Khalglar Dostlugu":"חלגלאר דוסטלוגו","Ahmedli":"אחמדלי","Hazi Aslanov":"חאג'י אסלאנוב","Darnagul":"דרנגול","Azadliq prospekti":"אזדליג פרוספקטי","Nasimi":"נסימי","Memar Ajami":"מעמר אג'אמי","20 Yanvar":"20 ינואר","Inshaatchilar":"אינשאטצ'ילאר","Elmler Akademiyasi":"אלמלר אקדמיאסי","Nizami Ganjavi":"ניזאמי גאנג'אווי","Jafar Jabbarly":"ג'אפר ג'אבארלי","Shah Ismail Khatai":"שאה איסמאיל חטאי","Khojasan":"חוג'אסן","Avtovagzal":"אבטובאגזל","8 Noyabr":"8 בנובמבר"}};
 const PHRASES=[["שלום","Salam","sa-LAM"],["כן / לא","Bəli / Xeyr","ba-LI / kheyr"],["תודה","Təşəkkür edirəm","ta-sha-KUR e-di-RAM"],["סליחה","Bağışlayın","ba-ghish-la-YIN"],["כמה זה עולה?","Neçəyədir?","ne-cha-ya-DIR"],["איפה נמצא …?","Haradadır …?","ha-ra-da-DIR"],["מים","Su","su"],["חשבון בבקשה","Hesab, zəhmət olmasa","he-SAB, zah-MAT ol-ma-SA"],["בבקשה","Zəhmət olmasa","zah-MAT ol-ma-SA"],["קחו אותי לכאן","Məni bura aparın","ma-NI bu-RA a-pa-RIN"],["איפה המטרו?","Metro haradadır?","met-RO ha-ra-da-DIR"],["תעזרו לי","Kömək edin","ko-MAK e-DIN"],["אתם מדברים אנגלית?","İngiliscə danışırsınız?","in-gi-lis-JA da-nish-ir-si-NIZ"],["תודה רבה","Çox sağ olun","chokh sa-GH o-LUN"],["ביי / תודה","Sağol","sa-GHOL"],["בוקר טוב","Sabahınız xeyir","sa-ba-hi-NIZ khey-IR"],["ערב טוב","Axşamınız xeyir","akh-sha-mi-NIZ khey-IR"],["לילה טוב","Gecəniz xeyrə","ge-ja-NIZ khey-RA"],["מה שלומכם?","Necəsiniz?","ne-ja-si-NIZ"],["להתראות","Görüşərik","go-ru-sha-RIK"],["ברוכים הבאים","Xoş gəlmisiniz","khosh gel-mi-si-NIZ"],["אני לא מבין","Başa düşmürəm","ba-SHA dush-mu-RAM"],["שירותים איפה?","Tualet haradadır?","tu-a-LET ha-ra-da-DIR"],["בתיאבון","Nuş olsun","nush ol-SUN"],["לחיים!","Sağlığınıza!","sa-ghli-gi-NI-za"],["היה טעים מאוד","Çox dadlı idi","chokh dad-LI i-DI"],["תפריט, בבקשה","Menyu, zəhmət olmasa","men-YU zah-MAT ol-ma-SA"],["שולחן לשניים","İki nəfər üçün masa","i-KI na-FAR u-CHUN ma-SA"],["תה, בבקשה","Çay, zəhmət olmasa","chay zah-MAT ol-ma-SA"],["אני לא אוכל בשר","Ət yemirəm","at ye-mi-RAM"],["יקר מדי","Çox bahadır","chokh ba-ha-DIR"],["אפשר לשלם בכרטיס?","Kartla ödəyə bilərəm?","kart-LA o-da-YA bi-la-RAM"],["איפה מונית?","Taksi haradadır?","tak-SI ha-ra-da-DIR"],["לשדה התעופה, בבקשה","Hava limanına, zəhmət olmasa","ha-VA li-ma-NI-na zah-MAT ol-ma-SA"],["ימינה","Sağa","sa-GA"],["שמאלה","Sola","so-LA"],["ישר","Düz","DUZ"],["פתוח","Açıqdır","a-chik-DIR"],["סגור","Bağlıdır","bagh-li-DIR"],["אני צריך רופא","Həkim lazımdır","ha-KIM la-zim-DIR"],["תקראו למשטרה","Polisi çağırın","po-li-SI chagh-i-RIN"],["איפה בית מרקחת?","Aptek haradadır?","ap-TEK ha-ra-da-DIR"],["איבדתי את הדרכון","Pasportumu itirmişəm","pas-por-tu-MU i-tir-mi-SHAM"],["אחד, שניים, שלוש","Bir, iki, üç","bir, i-KI, uch"],["ארבע, חמש, שש","Dörd, beş, altı","dord, besh, al-TI"],["שבע, שמונה, תשע, עשר","Yeddi, səkkiz, doqquz, on","yed-DI, sak-KIZ, dog-GUZ, on"]];
 const TIPS=[{"t":"💳 תחבורה וכסף","b":["מטרו: 0.60 ₼ לנסיעה, ומשלמים בכרטיס BakıKart או בכרטיס אשראי ובטלפון. מכונות הכרטיסים לא נותנות עודף.","מוניות: הזמינו באפליקציות Bolt או Yango כדי לדעת מחיר מראש. נסיעה קצרה בעיר עולה לפי מקור אחד בערך 2 עד 4 אירו.","החזיקו מזומן במנאט לשווקים, למוניות פשוטות ולדוכנים קטנים."]},{"t":"🚶 טיולים ברגל, עליות וילדים","b":["העיר העתיקה משופעת ומרוצפת באבן, ואינה מתאימה היטב לעגלות.","מגדלי הלהבה והפארק הגבוה על גבעה. כדאי לעלות במונית או בפוניקולר.","הטיילת שטוחה, ארוכה ונוחה לכל הגילאים."]},{"t":"🍽️ אוכל ושתייה","b":["מנות רבות מיועדות לשיתוף, אז כדאי להזמין כמה לשולחן.","צמחונים: קוטאב עשבים, דולמה צמחונית ודובגה. כדאי לשאול אם בושל בציר בשר.","כשרות והלאל: אין לי מידע מאומת על מסעדות כשרות. אם זה חשוב לכם, בררו מראש מול הקהילה היהודית בבאקו.","מים: לפי הידוע לי, עדיף לשתות מים מבקבוק. הם זולים וזמינים בכל מקום."]},{"t":"🛡️ התנהגות ובטיחות","b":["בעיר מקובל לבוש רגיל ונקי. במקומות דתיים מכסים כתפיים וברכיים, ונשים מכסות את הראש במסגד.","מבקשים רשות לפני שמצלמים אנשים, בעיקר נשים וילדים. לא מצלמים אתרים צבאיים ומבני ממשל.","הימנעו משיחות על פוליטיקה מקומית ועל סכסוכים אזוריים.","שימו לב לכיסים בשעות עומס, ומונית לא רשמית עלולה לגבות יותר."]},{"t":"🛍️ קניות והתמקחות","b":["בעיר העתיקה ובשווקים מקובל להתמקח. בקניונים המחירים קבועים.","שטיחים: בקשו תעודה וסידורי משלוח, ובררו מראש שאין מגבלות יציאה."]},{"t":"⏰ תכנון זמנים","b":["בנובמבר האור קצר: בערך 9 עד 10 שעות ביום. תכננו את האתרים החיצוניים לבוקר ולצהריים.","מוזיאונים לרוב סגורים ביום שני.","תיאום מראש מומלץ לאתרים מחוץ לעיר, כי המרחקים גדולים."]},{"t":"📱 אפליקציות שימושיות","b":["Bolt ו‑Yango למוניות.","אפליקציית המטרו הרשמית ו‑BakıKart לתשלום.","תרגום אזרית בלי חיבור לאינטרנט, ומפה בלי חיבור."]},{"t":"הנחיות המל״ל ומה כתוב בהן","b":["ב‑08 עד 09/03/2026 דווח שהמל״ל מייעץ להימנע מביקור באזרבייג׳ן, בארמניה ובגאורגיה, בגלל חשש מפעילות עוינת נגד ישראלים ויהודים בחו״ל (לפי Ynet והארץ).","ב‑06/09/2026 פורסם עדכון לקראת החגים, ואזרבייג׳ן מופיעה בו לצד טורקיה. הכתבה שראיתי לא פירטה את הרמה שלה.","בהנחיות הכלליות לישראלים בחו״ל נכתב, בין השאר, להסתיר סממנים ישראליים ויהודיים בולטים, לא לשתף מיקום בזמן אמת ברשתות, ולהימנע מבתי חב״ד ובתי כנסת.","ההנחיות משתנות. בדקו תמיד את הגרסה העדכנית באתר המל״ל ובהודעות משרד החוץ, ובדקו גם מה מכסה ביטוח הנסיעות שלכם."]},{"t":"כניסה למדינה ואשרה","b":["לפי אתר התיירות הרשמי של אזרבייג׳ן, ישראלים צריכים אשרה אלקטרונית (e-visa). אפשר להוציא אותה מראש באתר הרשמי evisa.gov.az, או בשדה התעופה בעמדות ASAN VISA לפני ביקורת הדרכונים.","בהוצאה רגילה זה לוקח כ‑3 ימי עבודה, ובהוצאה דחופה כ‑3 שעות. לפי מדריך אחד העלות כ‑25 דולר ברגיל וכ‑60 דולר בדחוף, אבל המחיר עלול להשתנות.","אשרה אחת, כניסה אחת, שהייה של עד 30 יום. צריך להשתמש בה תוך 90 ימים מההנפקה.","הדרכון צריך להיות בתוקף: לפי מקורות שונים 3 או 6 חודשים אחרי היציאה. כדאי להניח 6 חודשים, כדי להיות בטוחים.","שהייה של מעל 15 יום מחייבת רישום ברשות ההגירה בתוך 15 יום מההגעה. מלון יכול לטפל בזה, ובדירה פרטית צריך לעשות זאת בעצמכם.","הזמינו רק דרך האתר הרשמי. אתרים אחרים גובים הרבה יותר.","לא הצלחתי לפתוח את דף האשרות של שגרירות אזרבייג׳ן בישראל, אז אשרו את הפרטים באתר הרשמי לפני הנסיעה."]},{"t":"טיסות","b":["חברת התעופה הלאומית AZAL חידשה ב‑28/06/2025 את הטיסות בקו באקו–תל אביב אחרי הפסקה בגלל המצב באזור.","לא מצאתי מידע על מצב הקו אחרי מרץ 2026, ולכן בדקו ישירות באתר חברת התעופה ובהודעות שדה התעופה לפני הזמנה."]},{"t":"מזג אוויר בנובמבר ומה לארוז","b":["ביום בערך 12 עד 15 מעלות, ובערב בערך 8 עד 10 מעלות.","גשם: בערך 30 עד 40 מ״מ בחודש, מפוזר על כמה ימים. הלחות כ‑60 עד 70 אחוז.","האור קצר: בערך 9 עד 10 שעות ביום.","כדאי לארוז מעיל, שכבות, נעליים סגורות נוחות להליכה על אבן ומטרייה.","החורף הוא עונה נמוכה, ולכן יש פחות מבקרים ובחלק מהאטרקציות החיצוניות שעות מצומצמות."]},{"t":"כסף, כרטיסי אשראי וטיפים","b":["כספומטים נפוצים וזמינים בבנקים, בקניונים ובמרכז העיר. רוב המקומות המרכזיים מקבלים כרטיס אשראי.","כדאי להחזיק גם קצת מזומן במנאט לאוכל פשוט, לשווקים, למוניות ולמכונות כרטיסי המטרו.","טיפ: אין חובה אבל מקובל. לפעמים כבר נוסף שירות של 10 עד 15 אחוז. אם לא, 5 עד 10 אחוז על שירות טוב.","בנקים פתוחים בדרך כלל בימי חול בערך בין 09:00 ל‑17:00 או 18:00."]},{"t":"אינטרנט וסלולרי","b":["שלוש חברות: Azercell, Bakcell ו‑Nar Mobile, עם כיסוי טוב בבאקו ובערים הגדולות.","אפשר לקנות כרטיס סים בשדה התעופה או בחנויות החברות. צריך להביא דרכון לרישום. חבילת גלישה עולה בדרך כלל 20 עד 30 ₼ ל‑30 ימים.","אפשרות נוספת: eSIM שקונים לפני הנסיעה.","רשת חינמית נפוצה במלונות, בבתי קפה ובקניונים."]},{"t":"לבוש והתנהגות","b":["בעיר מקובל לבוש רגיל ונקי. למסעדות יוקרה ולהופעות כדאי להתלבש יותר.","במקומות דתיים: מכסים כתפיים וברכיים, ונשים מכסות את הראש במסגד. כדאי לקחת צעיף. מורידים נעליים בכניסה למסגד.","מבקשים רשות לפני שמצלמים אנשים. לא מצלמים אתרים צבאיים, מבני ממשל ואזורי גבול.","עדיף לא לדבר על סכסוכים אזוריים ולהיזהר בשיחות על פוליטיקה מקומית.","אם מציעים לכם תה, מקובל לקבל. זה סימן כבוד."]},{"t":"חשמל, שעות פתיחה ומספרי חירום","b":["חשמל: 220 וולט עם שקעים אירופיים. לפי הידוע לי, התקעים הרגילים של מכשירים ישראליים מתאימים, אבל כדאי לקחת מתאם למקרה שלא.","חנויות פתוחות בדרך כלל מ‑09:00 או 10:00 עד 19:00 או 20:00, וקניונים עד כ‑22:00.","מוזיאונים פתוחים בערך 10:00 עד 18:00 או 19:00, ולרוב סגורים בימי שני.","בחגים רשמיים רבים עסקים ובנקים סגורים. בדקו תאריכים לפני הנסיעה.","מספרי חירום (לפי הידוע לי, כדאי לוודא): 112 חירום כללי, 102 משטרה, 103 אמבולנס, 101 כיבוי אש.","שגרירות ישראל בבאקו: בדקו את הפרטים העדכניים באתר משרד החוץ ושמרו אותם בטלפון לפני הנסיעה."]},{"t":"🧳 הכנות לפני הנסיעה","b":["דרכון בתוקף (מומלץ 6 חודשים אחרי החזרה)","אשרה אלקטרונית מודפסת או שמורה בטלפון","ביטוח נסיעות, כולל בדיקה של מה הוא מכסה","בדיקת הנחיות המל״ל והודעות משרד החוץ","אישור הזמנת מלון, ובקשה שיסדרו רישום שהייה אם צריך","eSIM או כרטיס סים ומספר חירום שמור","כרטיס אשראי וקצת מזומן במנאט","מתאם חשמל למקרה הצורך","מעיל, מטרייה ונעליים נוחות","צעיף או לבוש מכסה לביקור במסגדים","הורדת מפה ותרגום אזרי לשימוש בלי אינטרנט","שמירת כתובת המלון בכתב אזרי להראות לנהגים","התקנת אפליקציות מוניות ותשלום (Bolt, Yango, אפליקציית המטרו)"]}];
-const FACTS={"cityid":"baku","asOf":"2026-11-28","population":{"city":2344900,"cityYear":2024,"metro":3725000,"metroYear":null,"areaKm2":2140,"densityPerKm2":1096,"note":"לפי תיבת המידע בוויקיפדיה: 2,344,900 תושבים בעיר (2024), שטח 2,140 קמ\"ר (כולל שטחים עירוניים רחבים בחצי האי אבשרון) וצפיפות 1,096 לקמ\"ר (נתון הצפיפות מצוטט מהדף). אזור המטרופולין 3,725,000 (שנה לא צוינה בדף). לצורך השוואה, citypopulation.de מציג לאזור הכלכלי 'באקו' (12 מחוזות עירוניים) 2,616,948 לפי מפקד 2019 ואומדן 2,640,400 ל-2025 - הגדרה שונה ולכן אין התאמה מלאה."},"demographics":{"summary":"מפקד 2019 (לפי ויקיפדיה): אזרבייג'נים 94.8% (2,208,486), רוסים 2.8% (65,418), יהודים 0.1% (2,277), אחרים 2.3%. הדת הגדולה אסלאם (בעיקר שיעים) עם מיעוטים נוצריים (אורתודוקסים רוסים, קתולים, לותרנים), יהודים וסופים. השפה הרשמית אזרית, ורוסית נפוצה. אחוז נולדי חוץ וגיל חציוני לא נמצאו.","foreignBornPct":null,"jewishCommunity":"במפקד 2019 נספרו בבאקו 2,277 יהודים (לעומת 9,690 ב-1913), אך לפי יו\"ר הקהילה (JNS) בקהילה היהודית של אזרבייג'ן כ-30,000 איש, רובם יהודי הרים בבאקו ובקהילה אשכנזית - ההפרש נובע מהגדרות שונות. אחרי פירוק ברית המועצות הוחזרו לקהילה בתי כנסת; שבעה מתוך 11 המקוריים שוחזרו, ביניהם בית הכנסת גילה (1896) וקרואי. פרטי כשרות לא אומתו.","medianAge":null},"economy":{"mainSectors":["נפט וגז","פיננסים ובנקאות","בנייה ונדל\"ן","תחבורה ולוגיסטיקה","תיירות"],"mainEmployers":["SOCAR (סוקאר)","BP Azerbaijan","PASHA Holding","AF Holding","International Bank of Azerbaijan","Azerbaijan Airlines (אזל)","Baku Metro"],"avgGrossMonthlySalary":{"amount":1376,"currency":"AZN","year":2025,"note":"ממוצע חודשי בבאקו, ינואר-יולי 2025, לפי דיווח report.az על הוועדה הממלכתית לסטטיסטיקה; לא צוין במפורש ברוטו/נטו."},"avgNetMonthlySalary":{"amount":null,"currency":"AZN","year":null,"note":"לא נמצא מקור; לא חושב כדי לא לנחש."},"minWage":{"amount":400,"currency":"AZN","period":"month","year":2026,"note":"400 מנאט לפי report.az; צפוי להישאר בגובה זה ב-2026 (תחזית, לא החלטה סופית)."},"unemploymentPct":5.2,"unemploymentYear":2025,"unemploymentNote":"שיעור אבטלה ארצי לפי הוועדה הממלכתית לסטטיסטיקה (נתון ראשוני ל-1.11.2025, כפי שדווח ב-abc.az); לא נתון של באקו בלבד."},"port":{"has":true,"summary":"נמל הסחר הימי הבינלאומי של באקו (נוסד ב-1902, שישה מתקנים) הוא הגדול בים הכספי. ויקיפדיה מציגה נתוני קיבולת סותרים (2 או 15 מיליון טון בשנה). נמל עלעט החדש לא נבדק במקור שנפתח."},"marina":{"has":true,"summary":"במפרץ באקו, בטיילת (Bulvar), פועל מועדון יאכטות; פרטי מרינה (מספר תאי עגינה) לא אומתו."},"airports":[{"name":"Heydar Aliyev International Airport","nameHe":"נמל התעופה הבינלאומי חיידר אלייב","iata":"GYD","distanceKm":20,"distanceNote":"כ-20 ק\"מ צפון-מזרחית למרכז העיר (ויקיפדיה)","toCenter":"אוטובוסי Aeroexpress לתחנת המטרו 28 במאי, כ-30 דקות (06:00-23:15, כל 20 דקות); קו BakuBus H1 פועל 24 שעות; מוניות ממשלתיות אדומות ליד טרמינל 1; מונית פרטית כ-20 דקות. מחירים לא אומתו.","passengersMillion":7.64,"passengersYear":2025}],"metro":{"has":true,"name":"מטרו באקו (Baku Metro)","lines":3,"stations":27,"lengthKm":40.7,"opened":1967,"dailyRidersMillion":0.627,"note":"לפי ויקיפדיה: 3 קווים בתיבת המידע (רשמית שני קווים עם ארבעה ענפים), 27 תחנות, 40.7 ק\"מ. נפתח ב-6.11.1967. ב-2024 נסעו 229.6 מיליון נוסעים, ממוצע 627,279 ליום. (דף העיר בוויקיפדיה מציג 25 תחנות - אי-עקביות)."},"otherTransit":"כרטיס BakuCard משמש במטרו ובאוטובוסי BakuBus (ויקיפדיה). קו BakuBus H1 מחבר את שדה התעופה למרכז. מוניות ממשלתיות אדומות. רכבת פרברים לא אומתה.","climate":"אקלים צחיח-למחצה קר (BSk): ממוצע חודשי בינואר 4.8 מעלות וביולי 26.1 מעלות (תחנת מאשטאגה; הטקסט בדף מציין 4.3 ו-26.4 - אי-עקביות קלה), כ-274 מ\"מ משקעים בשנה. העיר מכונה 'עיר הרוחות' ורוחות 'חזרי' מגיעות ל-144 קמ\"ש. חודשים מומלצים לא אומתו במקור.","funFacts":["באקו נמצאת 28 מטר מתחת לפני הים - הבירה הנמוכה ביותר בעולם.","כ-65% מהתוצר של אזרבייג'ן מופק בבאקו לפי ויקיפדיה.","כ-60 ק\"מ מהחוף, בים הכספי, שוכן יישוב אסדות הנפט Neft Daşları.","העיר אירחה את האירוויזיון 2012 ואת ועידת האקלים של האו\"ם ב-2024.","המטרו נפתח ב-1967 ובשנת 2024 נסעו בו 229.6 מיליון נוסעים.","בעיר פועלים בתי כנסת מחודשים, ובהם בית הכנסת גילה משנת 1896."],"lifeCost":{"summary":"שכר מינימום 400 מנאט לחודש ושכר חודשי ממוצע בבאקו 1,376 מנאט (ינואר-יולי 2025). נתוני שכר דירה ומחירים לא אומתו במקור פתוח.","source":"Report.az"},"sources":[{"label":"Wikipedia - Baku","url":"https://en.wikipedia.org/wiki/Baku","retrieved":"2026-11-28","forField":"population, demographics, jewishCommunity, economy, port, marina, climate, funFacts"},{"label":"citypopulation.de - Baku region","url":"https://www.citypopulation.de/en/azerbaijan/admin/01__bak%C4%B1/","retrieved":"2026-11-28","forField":"population.note"},{"label":"abc.az - אבטלה בנובמבר 2025","url":"https://abc.az/public/index.php/en/news/189062/statistics-committee-unemployment-rate-remains-stable-at-52","retrieved":"2026-11-28","forField":"economy.unemploymentPct"},{"label":"Report.az - שכר ממוצע בבאקו","url":"https://report.az/en/finance/average-monthly-salary-in-baku-grows-by-almost-9","retrieved":"2026-11-26","forField":"economy.avgGrossMonthlySalary"},{"label":"Report.az - שכר מינימום","url":"https://report.az/en/finance/minimum-wage-in-azerbaijan-may-remain-at-azn400-in-2026","retrieved":"2026-11-26","forField":"economy.minWage"},{"label":"Report.az - נמל התעופה 2025","url":"https://report.az/en/infrastructure/baku-airport-served-nearly-8-million-passengers-in-2025","retrieved":"2026-11-26","forField":"airports.passengers"},{"label":"Wikipedia - Heydar Aliyev International Airport","url":"https://en.wikipedia.org/wiki/Heydar_Aliyev_International_Airport","retrieved":"2026-11-28","forField":"airports"},{"label":"Wikipedia - Baku Metro","url":"https://en.wikipedia.org/wiki/Baku_Metro","retrieved":"2026-11-28","forField":"metro, otherTransit"},{"label":"JNS - יהודי אזרבייג'ן","url":"https://www.jns.org/feature/times-are-good-for-azerbaijans-30000-jews","retrieved":"2026-11-26","forField":"demographics.jewishCommunity"}]};
+const FACTS={"cityid":"baku","asOf":"2026-11-28","population":{"city":2344900,"cityYear":2024,"metro":3725000,"metroYear":null,"areaKm2":2140,"densityPerKm2":1096,"note":"לפי תיבת המידע בוויקיפדיה: 2,344,900 תושבים בעיר (2024), שטח 2,140 קמ\"ר (כולל שטחים עירוניים רחבים בחצי האי אבשרון) וצפיפות 1,096 לקמ\"ר (נתון הצפיפות מצוטט מהדף). אזור המטרופולין 3,725,000 (שנה לא צוינה בדף). לצורך השוואה, citypopulation.de מציג לאזור הכלכלי 'באקו' (12 מחוזות עירוניים) 2,616,948 לפי מפקד 2019 ואומדן 2,640,400 ל-2025 - הגדרה שונה ולכן אין התאמה מלאה."},"demographics":{"summary":"מפקד 2019 (לפי ויקיפדיה): אזרבייג'נים 94.8% (2,208,486), רוסים 2.8% (65,418), יהודים 0.1% (2,277), אחרים 2.3%. הדת הגדולה אסלאם (בעיקר שיעים) עם מיעוטים נוצריים (אורתודוקסים רוסים, קתולים, לותרנים), יהודים וסופים. השפה הרשמית אזרית, ורוסית נפוצה. אחוז נולדי חוץ וגיל חציוני לא נמצאו.","foreignBornPct":null,"jewishCommunity":"במפקד 2019 נספרו בבאקו 2,277 יהודים (לעומת 9,690 ב-1913), אך לפי יו\"ר הקהילה (JNS) בקהילה היהודית של אזרבייג'ן כ-30,000 איש, רובם יהודי הרים בבאקו ובקהילה אשכנזית - ההפרש נובע מהגדרות שונות. אחרי פירוק ברית המועצות הוחזרו לקהילה בתי כנסת; שבעה מתוך 11 המקוריים שוחזרו, ביניהם בית הכנסת גילה (1896) וקרואי. פרטי כשרות לא אומתו.","medianAge":null},"economy":{"mainSectors":["נפט וגז","פיננסים ובנקאות","בנייה ונדל\"ן","תחבורה ולוגיסטיקה","תיירות"],"mainEmployers":["SOCAR (סוקאר)","BP Azerbaijan","PASHA Holding","AF Holding","International Bank of Azerbaijan","Azerbaijan Airlines (אזל)","Baku Metro"],"avgGrossMonthlySalary":{"amount":1376,"currency":"AZN","year":2025,"note":"ממוצע חודשי בבאקו, ינואר-יולי 2025, לפי דיווח report.az על הוועדה הממלכתית לסטטיסטיקה; לא צוין במפורש ברוטו/נטו."},"avgNetMonthlySalary":{"amount":null,"currency":"AZN","year":null,"note":"לא נמצא מקור; לא חושב כדי לא לנחש."},"minWage":{"amount":400,"currency":"AZN","period":"month","year":2026,"note":"400 מנאט לפי report.az; צפוי להישאר בגובה זה ב-2026 (תחזית, לא החלטה סופית)."},"unemploymentPct":5.2,"unemploymentYear":2025,"unemploymentNote":"שיעור אבטלה ארצי לפי הוועדה הממלכתית לסטטיסטיקה (נתון ראשוני ל-1.11.2025, כפי שדווח ב-abc.az); לא נתון של באקו בלבד."},"port":{"has":true,"summary":"נמל הסחר הימי הבינלאומי של באקו (נוסד ב-1902, שישה מתקנים) הוא הגדול בים הכספי. ויקיפדיה מציגה נתוני קיבולת סותרים (2 או 15 מיליון טון בשנה). נמל עלעט החדש לא נבדק במקור שנפתח."},"marina":{"has":true,"summary":"במפרץ באקו, בטיילת (Bulvar), פועל מועדון יאכטות; פרטי מרינה (מספר תאי עגינה) לא אומתו."},"airports":[{"name":"Heydar Aliyev International Airport","nameHe":"נמל התעופה הבינלאומי חיידר אלייב","iata":"GYD","distanceKm":20,"distanceNote":"כ-20 ק\"מ צפון-מזרחית למרכז העיר (ויקיפדיה)","toCenter":"אוטובוסי Aeroexpress לתחנת המטרו 28 במאי, כ-30 דקות (06:00-23:15, כל 20 דקות); קו BakuBus H1 פועל 24 שעות; מוניות ממשלתיות אדומות ליד טרמינל 1; מונית פרטית כ-20 דקות. מחירים לא אומתו.","passengersMillion":7.64,"passengersYear":2025,"options":[{"mode":"bus","he":"אוטובוס Aero Express (H1) מטרמינלים 1 ו-2 לתחנת הרכבת של באקו (מטרו 28 במאי), דרך גשר סוראחאני ותחנת המטרו Koroglu","min":30,"cost":"1.30 AZN לנסיעה עם כרטיס BAKU KART (הכרטיס עצמו 2 AZN)","hours":"כל 20 דקות בין 06:00 ל-23:15, כל 45 דקות בין 23:15 ל-06:00","note":"את הכרטיס טוענים במכשירי BAKU KART ליד תחנות האוטובוס מחוץ למסופים; כרטיס אחד יכול לשמש קבוצה. הזמן עשוי להשתנות לפי תנועה","src":"https://airport.az/en/transport/aero-express/"}],"taxi":"מונית רשמית של שדה התעופה (Baku Taxi) בערך 25-40 AZN; אפליקציות כמו Bolt ו-Yango בערך 10-25 AZN (הערכה ממדריך wego מיולי 2026, לא תעריף רשמי)."}],"metro":{"has":true,"name":"מטרו באקו (Baku Metro)","lines":3,"stations":27,"lengthKm":40.7,"opened":1967,"dailyRidersMillion":0.627,"note":"לפי ויקיפדיה: 3 קווים בתיבת המידע (רשמית שני קווים עם ארבעה ענפים), 27 תחנות, 40.7 ק\"מ. נפתח ב-6.11.1967. ב-2024 נסעו 229.6 מיליון נוסעים, ממוצע 627,279 ליום. (דף העיר בוויקיפדיה מציג 25 תחנות - אי-עקביות)."},"otherTransit":"כרטיס BakuCard משמש במטרו ובאוטובוסי BakuBus (ויקיפדיה). קו BakuBus H1 מחבר את שדה התעופה למרכז. מוניות ממשלתיות אדומות. רכבת פרברים לא אומתה.","climate":"אקלים צחיח-למחצה קר (BSk): ממוצע חודשי בינואר 4.8 מעלות וביולי 26.1 מעלות (תחנת מאשטאגה; הטקסט בדף מציין 4.3 ו-26.4 - אי-עקביות קלה), כ-274 מ\"מ משקעים בשנה. העיר מכונה 'עיר הרוחות' ורוחות 'חזרי' מגיעות ל-144 קמ\"ש. חודשים מומלצים לא אומתו במקור.","funFacts":["באקו נמצאת 28 מטר מתחת לפני הים - הבירה הנמוכה ביותר בעולם.","כ-65% מהתוצר של אזרבייג'ן מופק בבאקו לפי ויקיפדיה.","כ-60 ק\"מ מהחוף, בים הכספי, שוכן יישוב אסדות הנפט Neft Daşları.","העיר אירחה את האירוויזיון 2012 ואת ועידת האקלים של האו\"ם ב-2024.","המטרו נפתח ב-1967 ובשנת 2024 נסעו בו 229.6 מיליון נוסעים.","בעיר פועלים בתי כנסת מחודשים, ובהם בית הכנסת גילה משנת 1896."],"lifeCost":{"summary":"שכר מינימום 400 מנאט לחודש ושכר חודשי ממוצע בבאקו 1,376 מנאט (ינואר-יולי 2025). נתוני שכר דירה ומחירים לא אומתו במקור פתוח.","source":"Report.az"},"sources":[{"label":"Wikipedia - Baku","url":"https://en.wikipedia.org/wiki/Baku","retrieved":"2026-11-28","forField":"population, demographics, jewishCommunity, economy, port, marina, climate, funFacts"},{"label":"citypopulation.de - Baku region","url":"https://www.citypopulation.de/en/azerbaijan/admin/01__bak%C4%B1/","retrieved":"2026-11-28","forField":"population.note"},{"label":"abc.az - אבטלה בנובמבר 2025","url":"https://abc.az/public/index.php/en/news/189062/statistics-committee-unemployment-rate-remains-stable-at-52","retrieved":"2026-11-28","forField":"economy.unemploymentPct"},{"label":"Report.az - שכר ממוצע בבאקו","url":"https://report.az/en/finance/average-monthly-salary-in-baku-grows-by-almost-9","retrieved":"2026-11-26","forField":"economy.avgGrossMonthlySalary"},{"label":"Report.az - שכר מינימום","url":"https://report.az/en/finance/minimum-wage-in-azerbaijan-may-remain-at-azn400-in-2026","retrieved":"2026-11-26","forField":"economy.minWage"},{"label":"Report.az - נמל התעופה 2025","url":"https://report.az/en/infrastructure/baku-airport-served-nearly-8-million-passengers-in-2025","retrieved":"2026-11-26","forField":"airports.passengers"},{"label":"Wikipedia - Heydar Aliyev International Airport","url":"https://en.wikipedia.org/wiki/Heydar_Aliyev_International_Airport","retrieved":"2026-11-28","forField":"airports"},{"label":"Wikipedia - Baku Metro","url":"https://en.wikipedia.org/wiki/Baku_Metro","retrieved":"2026-11-28","forField":"metro, otherTransit"},{"label":"JNS - יהודי אזרבייג'ן","url":"https://www.jns.org/feature/times-are-good-for-azerbaijans-30000-jews","retrieved":"2026-11-26","forField":"demographics.jewishCommunity"}]};
 
 /*DATA:PHRASES*/
 
@@ -1099,9 +1103,9 @@ const FACTS={"cityid":"baku","asOf":"2026-11-28","population":{"city":2344900,"c
 
 /* ===== UI: tabs, cards, lists, modals ===== */
 const TABS0=[
- {k:'map',ic:'🗺️',t:'מפה ואתרים'},{k:'hotels',ic:'🏨',t:'מלונות'},{k:'transport',ic:'🚇',t:'תחבורה'},{k:'restaurants',ic:'🍽️',t:'מסעדות'},
+ {k:'map',ic:'🗺️',t:'מפה ואתרים'},{k:'transport',ic:'🚇',t:'תחבורה'},{k:'restaurants',ic:'🍽️',t:'מסעדות'},
  {k:'food',ic:'🥘',t:'אוכל'},{k:'shopping',ic:'🛍️',t:'קניות'},{k:'markets',ic:'🧺',t:'שווקים'},{k:'tips',ic:'💡',t:'טיפים'},
- {k:'routes',ic:'📅',t:'מסלולים'},{k:'alerts',ic:'🔔',t:'התראות ומטבע'},{k:'lodging',ic:'🛏️',t:'אזורי לינה'},{k:'events',ic:'🎭',t:'אירועים'},{k:'info',ic:'ℹ️',t:'מידע כללי'},{k:'me',ic:'⭐',t:'שלי'}
+ {k:'routes',ic:'📅',t:'מסלולים'},{k:'alerts',ic:'🔔',t:'התראות ומטבע'},{k:'events',ic:'🎭',t:'אירועים'},{k:'hotels',ic:'🛏️',t:'לינה'},{k:'info',ic:'ℹ️',t:'מידע כללי'},{k:'me',ic:'⭐',t:'שלי'}
 ];
 const TABS=TABS0.filter(t=>!['food','shopping','markets','lodging','events'].includes(t.k)||((SEC[t.k]&&SEC[t.k].data)?SEC[t.k].data().length:1));
 const ACT={};
@@ -1144,6 +1148,8 @@ function cardHTML(sec,it){
   if(ll)acts+=`<button class="btn sm" data-act="showmap" data-id="${id}">🗺️ על המפה</button><button class="btn sm" data-act="routeto" data-id="${id}">🧭 מסלול הגעה</button><a class="btn sm ghost" href="${gmapsPlace(it.lat,it.lng,it.en||it.he)}" target="_blank" rel="noopener">Google Maps</a>`;
   if(sec==='events')acts+=`<button class="btn sm" data-act="ics" data-id="${id}">📆 הוספה ליומן</button>`;
   if(sec==='sites'||sec==='restaurants'||sec==='markets'||sec==='shopping')acts+=`<button class="btn sm ghost" data-act="addtoroute" data-id="${id}">➕ למסלול</button>`;
+  if(sec==='hotels'){const L=areaFor(it);if(L)acts+=`<button class="btn sm ghost" data-act="stayarea" data-id="${L.id}">🧭 על האזור</button>`}
+  if(sec==='lodging'){const n=hotelsIn(it).length;if(n)acts+=`<button class="btn sm" data-act="stayhotels" data-id="${id}">🏨 מלונות באזור (${n})</button>`}
   if(sec==='hotels')acts+=`<button class="btn sm ghost" data-act="myhotel" data-id="${id}">🛏️ ${U.hotel&&U.hotel.id===id?'המלון שלי ✓':'קבע כמלון שלי'}</button>`;
   acts+=`<button class="btn sm ghost" data-act="share" data-id="${id}">📤 שיתוף</button><button class="btn sm ghost" data-act="edit" data-id="${id}" title="עריכה">✎</button><button class="btn sm ghost" data-act="hide" data-id="${id}">${hid?'👁 החזרה':'🙈 הסתרה'}</button>`;
   if(it.custom)acts+=`<button class="btn sm danger" data-act="delcustom" data-id="${id}">🗑 מחיקה</button>`;
@@ -1168,6 +1174,7 @@ function filterItems(sec){
     if(s.sub!=='all'&&it.sub!==s.sub)return false;
     if(s.pl!=='all'&&it.pl!==s.pl)return false;
     if(s.rated&&!(U.ratings[it.id]>=1))return false;
+    if(sec==='hotels'&&AREAF){const L=(LODGING||[]).find(x=>x.id===AREAF);if(L){const b=areaFor(it);if(!b||b.id!==L.id)return false}}
     if(sec==='events'&&!s.past&&!it.rec&&it.end<todayISO())return false;
     if(q){const hay=[it.he,it.en,it.pt,it.short,it.addr,it.cuisine,it.area,it.place].join(' ').toLowerCase();if(!hay.includes(q))return false}
     return true});
@@ -1194,12 +1201,14 @@ function refreshList(sec){const h=$('#list_'+sec);if(h){const fq=h.querySelector
 const R={};
 function mkPane(k){let p=$('#p_'+k);if(!p){p=document.createElement('section');p.className='pane';p.id='p_'+k;p.hidden=true;$('#view').appendChild(p)}return p}
 function setTab(k,opts={}){
+  let _l=false;if(k==='lodging'){k='hotels';STAYV='l';_l=true}
   if(!TABS.find(t=>t.k===k))k='map';
   TAB=k;U.last.tab=k;
   $$('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   $$('.pane').forEach(p=>p.hidden=p.id!=='p_'+k);
   const p=mkPane(k);p.hidden=false;
   if(!RENDERED[k]||opts.force){try{R[k]&&R[k](p)}catch(e){console.error(e);p.innerHTML='<div class="empty">שגיאה בטעינת המסך: '+esc(e.message)+'</div>'}RENDERED[k]=1}
+  if(_l&&typeof stayShow==='function')stayShow('l');
   if(k==='map'&&MAP)setTimeout(()=>MAP.invalidateSize(),50);
   if(k==='transport'&&MMAP)setTimeout(()=>MMAP.invalidateSize(),50);
   if(k==='routes'&&RMAP)setTimeout(()=>RMAP.invalidateSize(),50);
@@ -1220,6 +1229,28 @@ function setTab(k,opts={}){
   };
 });
 
+/* ---- stay: hotels + areas in one tab ---- */
+let STAYV='h',AREAF=null;
+const _n=x=>String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const STOPW=new Set(['מרכז','העיר','עיר','ההיסטורי','ליד','מול','רחוב','שדרות','כיכר','אזור','איזור','מחוץ','למרכז','ושאר','district','area','the','and','near','old','town','city','center','centre']);
+function areaToks(x){return new Set(String(x||'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(t=>t&&!STOPW.has(t)&&(/\d/.test(t)||t.length>=3)))}
+function areaScore(L,h){if(!h.area)return 0;const suf=String(L.id).replace(/^l_(a_)?/,'').toLowerCase();const ha=String(h.area).toLowerCase().trim();if(ha===suf||ha===String(L.area||'').toLowerCase().trim())return 9;const A=areaToks(h.area),B=new Set([...areaToks(L.he),...areaToks(L.en),...areaToks(L.area),suf]);let n=0;A.forEach(t=>{if(B.has(t))n++});return n}
+function areaMatch(L,h){return areaScore(L,h)>0}
+function areaFor(h){let best=null,bs=0;(LODGING||[]).forEach(L=>{const n=areaScore(L,h);if(n>bs){bs=n;best=L}});return best}
+function hotelsIn(L){return (HOTELS||[]).filter(h=>{const b=areaFor(h);return b&&b.id===L.id})}
+function stayShow(v){STAYV=v;const H=$('#stayH'),A=$('#stayL');if(!H||!A)return;H.hidden=v!=='h';A.hidden=v!=='l';$$('#staySeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function stayBar(){const L=AREAF&&(LODGING||[]).find(x=>x.id===AREAF);const h=$('#stayF');if(h)h.innerHTML=L?'<div class="note">מוצגים מלונות באזור <b>'+esc(L.he)+'</b> · <button class="btn sm ghost" data-act="stayclear">הצגת כל המלונות</button></div>':''}
+R.hotels=p=>{
+  const hasL=(LODGING||[]).length>0;
+  p.innerHTML=`<h2 class="ph2" style="--c:${SEC.hotels.col}">🛏️ לינה</h2>`+(hasL?`<div class="seg" id="staySeg"><button class="${STAYV==='h'?'on':''}" data-act="stayv" data-v="h">🏨 מלונות (${(HOTELS||[]).length})</button><button class="${STAYV==='l'?'on':''}" data-act="stayv" data-v="l">🧭 איפה כדאי לישון (${LODGING.length})</button></div>`:'')
+  +`<div id="stayH"${hasL&&STAYV!=='h'?' hidden':''}><div class="note">מחירים משוערים ללילה לזוג עם ארוחת בוקר — משתנים לפי עונה ותאריך. לאחר שקבעתם "המלון שלי" תוכלו להשתמש בו כנקודת יציאה בכל מסלול.${hasL?' לא בטוחים באיזה אזור לישון? עברו ל"איפה כדאי לישון".':''}</div><div id="stayF"></div><div id="list_hotels"></div></div>`
+  +(hasL?`<div id="stayL"${STAYV!=='l'?' hidden':''}>${CFG.notes.lodging||''}<div id="list_lodging"></div></div>`:'');
+  renderList('hotels',$('#list_hotels'));if(hasL)renderList('lodging',$('#list_lodging'));stayBar();
+};
+ACT.stayv=el=>stayShow(el.dataset.v);
+ACT.stayarea=el=>{stayShow('l');const c=$('#c_'+el.dataset.id);if(c){c.scrollIntoView({block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}};
+ACT.stayhotels=el=>{AREAF=el.dataset.id;stayShow('h');refreshList('hotels');stayBar();window.scrollTo(0,0)};
+ACT.stayclear=()=>{AREAF=null;refreshList('hotels');stayBar()};
 R.info=p=>{
  const F=FACTS||{},fmt=n=>n==null?'—':Number(n).toLocaleString('en-US'),nv=v=>v==null||v===''||v==='לא אומת';
  const row=(k,v)=>nv(v)?'':'<div class="irow"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';
@@ -1235,7 +1266,7 @@ R.info=p=>{
  const sea=(F.port&&F.port.has!=null?row('נמל',(F.port.has?'יש. ':'אין. ')+(F.port.summary||'')):row('נמל',F.port&&F.port.summary))+(F.marina&&F.marina.has!=null?row('מרינה',(F.marina.has?'יש. ':'אין. ')+(F.marina.summary||'')):row('מרינה',F.marina&&F.marina.summary));
  const ff=(F.funFacts||[]).length?'<ul>'+F.funFacts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
  const src=(F.sources||[]).map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+'</a>'+(x.forField?' <small>('+esc(x.forField)+')</small>':'')+(x.retrieved?' <small>· נבדק '+esc(dmy(x.retrieved))+'</small>':'')+'</li>').join('');
- p.innerHTML='<h2 class="ph2" style="--c:'+CFG.color+'">ℹ️ מידע כללי על '+esc(CFG.he)+'</h2>'+(F.asOf?'<div class="note">הנתונים נאספו ב-'+esc(dmy(F.asOf))+' ממקורות רשמיים וציבוריים (רשימה בתחתית). נתון שלא נמצא מסומן ב"—" או מוסתר. שכר ומספרים ארציים מסומנים כך בהערה.</div>':'')+sec('👥','אוכלוסייה',popB)+sec('🧬','סוג האוכלוסייה',demB)+sec('💼','תעסוקה ושכר',ecoB)+sec('✈️','שדות תעופה ותחבורה',trB)+sec('⚓','נמל ומרינה',sea)+sec('🌦️','אקלים',F.climate&&F.climate!=='לא אומת'?'<div>'+esc(F.climate)+'</div>':'')+sec('🛒','יוקר המחיה',F.lifeCost&&!nv(F.lifeCost.summary)?'<div>'+esc(F.lifeCost.summary)+'</div>':'')+sec('✨','עובדות מעניינות',ff)+sec('🔗','מקורות (לעדכון ולריענון עתידי)','<ul class="srcl">'+src+'</ul>');
+ p.innerHTML='<h2 class="ph2" style="--c:'+CFG.color+'">ℹ️ מידע כללי על '+esc(CFG.he)+'</h2>'+(F.asOf?'<div class="note">הנתונים נאספו ב-'+esc(dmy(F.asOf))+' ממקורות רשמיים וציבוריים (רשימה בתחתית). נתון שלא נמצא מסומן ב"—" או מוסתר. שכר ומספרים ארציים מסומנים כך בהערה.</div>':'')+sec('👥','אוכלוסייה',popB)+sec('🧬','סוג האוכלוסייה',demB)+sec('💼','תעסוקה ושכר',ecoB)+sec('✈️','שדות תעופה ותחבורה',trB)+sec('⚓','נמל ומרינה',sea)+sec('🌦️','אקלים',F.climate&&F.climate!=='לא אומת'?'<div>'+esc(F.climate)+'</div>':'')+sec('🛒','יוקר המחיה',F.lifeCost&&!nv(F.lifeCost.summary)?'<div>'+esc(F.lifeCost.summary)+'</div>':'')+sec('✨','עובדות מעניינות',ff)+sec('🎞️','תמונות וסרטונים של העיר','<ul class="srcl"><li><a href="https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(CFG.en||CFG.he)+'&ns6=1" target="_blank" rel="noopener">תמונות — Wikimedia Commons</a></li><li><a href="https://www.youtube.com/results?search_query='+encodeURIComponent((CFG.en||CFG.he)+' travel guide')+'" target="_blank" rel="noopener">סרטוני טיולים — YouTube</a></li><li><a href="https://en.wikivoyage.org/w/index.php?search='+encodeURIComponent(CFG.en||CFG.he)+'" target="_blank" rel="noopener">מדריך הטיול — Wikivoyage</a></li></ul>')+sec('🔗','מקורות (לעדכון ולריענון עתידי)','<ul class="srcl">'+src+'</ul>');
 };
 R.tips=p=>{
   p.innerHTML=`<h2 class="ph2" style="--c:#f39c12">💡 טיפים — דברים שחשוב לדעת</h2>
@@ -1430,17 +1461,19 @@ ACT.shareloc=async()=>{try{const m=await getMe(true);const u='https://www.google
 
 /* ---- picker ---- */
 let PK={cat:'sites',q:'',cb:null,special:true};
-function openPicker(cb,title,special){PK={cat:PK.cat||'sites',q:'',cb,special:special!==false};
-  openModal(`<h3>${esc(title||'בחירת מקום')}</h3><div class="chips" id="pkcats">${CATS.map(c=>`<button class="chip${PK.cat===c.k?' on':''}" data-act="pkcat" data-k="${c.k}">${c.ic} ${c.t}</button>`).join('')}</div><input type="search" id="pkq" class="fq" placeholder="חיפוש..." data-bind="pkq" autocomplete="off"><div id="pklist"></div>`,'pk');renderPick()}
+const PKC=()=>PK.multi?CATS.filter(c=>['sites','restaurants','markets','shopping'].includes(c.k)):CATS;
+function openPicker(cb,title,special,multi){PK={cat:PK.cat||'sites',q:'',cb,special:special!==false,multi:multi?new Set(multi):null};if(PK.multi&&!PKC().some(c=>c.k===PK.cat))PK.cat='sites';
+  openModal(`<h3>${esc(title||'בחירת מקום')}</h3>${PK.multi?'<div class="mrow"><button class="btn" data-act="pkdone">✓ סיום <span id="pkcnt"></span></button></div>':''}<div class="chips" id="pkcats">${PKC().map(c=>`<button class="chip${PK.cat===c.k?' on':''}" data-act="pkcat" data-k="${c.k}">${c.ic} ${c.t}</button>`).join('')}</div><input type="search" id="pkq" class="fq" placeholder="חיפוש..." data-bind="pkq" autocomplete="off"><div id="pklist"></div>`,'pk');renderPick()}
 function renderPick(){
   const q=(PK.q||'').trim().toLowerCase();let arr=placesIn(PK.cat).filter(p=>!q||[p.he,p.en,p.pt].join(' ').toLowerCase().includes(q));
   if(PK.cat==='sites')arr.sort((a,b)=>(a.prio||2)-(b.prio||2));
   let sp='';if(PK.special){sp=`<button class="pkrow sp" data-act="pkme">📍 המיקום הנוכחי שלי</button>`+(U.hotel?`<button class="pkrow sp" data-act="pkhotel">🛏️ המלון שלי: ${esc(U.hotel.he)}</button>`:'')+`<button class="pkrow sp" data-act="pkcenter">🏙️ מרכז באקו (${CFG.centerHe})</button>`}
-  $('#pklist').innerHTML=sp+arr.map(p=>`<button class="pkrow" data-act="pkpick" data-id="${esc(p.id)}"><span>${esc(p.he)}</span><small class="ltr">${esc(p.en||'')}</small></button>`).join('')||'<div class="empty">לא נמצאו מקומות.</div>';
-  $$('#pkcats .chip').forEach((b,i)=>b.classList.toggle('on',CATS[i].k===PK.cat));
+  $('#pklist').innerHTML=sp+arr.map(p=>`<button class="pkrow${PK.multi&&PK.multi.has(p.id)?' on':''}" data-act="pkpick" data-id="${esc(p.id)}"><span>${PK.multi&&PK.multi.has(p.id)?'✅ ':''}${esc(p.he)}</span><small class="ltr">${esc(p.en||'')}</small></button>`).join('')||'<div class="empty">לא נמצאו מקומות.</div>';
+  $$('#pkcats .chip').forEach((b,i)=>b.classList.toggle('on',PKC()[i].k===PK.cat));const _c=$('#pkcnt');if(_c&&PK.multi)_c.textContent='('+PK.multi.size+' נבחרו)';
 }
 ACT.pkcat=el=>{PK.cat=el.dataset.k;renderPick()};
-ACT.pkpick=el=>{const p=placeById(el.dataset.id);const cb=PK.cb;closeModal();if(p&&cb)cb(p)};
+ACT.pkdone=()=>{const cb=PK.cb,ids=[...PK.multi];closeModal();cb&&cb(ids)};
+ACT.pkpick=el=>{if(PK.multi){const id=el.dataset.id;PK.multi.has(id)?PK.multi.delete(id):PK.multi.add(id);renderPick();return}const p=placeById(el.dataset.id);const cb=PK.cb;closeModal();if(p&&cb)cb(p)};
 ACT.pkme=async()=>{const cb=PK.cb;try{const m=await getMe();closeModal();cb({id:'me',sec:'me',he:'המיקום שלי',en:'My location',lat:m.lat,lng:m.lng})}catch(e){toast('אין הרשאת מיקום')}};
 ACT.pkhotel=()=>{const cb=PK.cb;closeModal();cb({id:U.hotel.id,sec:'hotels',he:U.hotel.he,en:'',lat:U.hotel.lat,lng:U.hotel.lng})};
 ACT.pkcenter=()=>{const cb=PK.cb;closeModal();cb({id:'center',sec:'center',he:'מרכז '+CFG.he+' ('+CFG.centerHe+')',en:CFG.centerEn,lat:CFG.center[0],lng:CFG.center[1]})};
@@ -1555,9 +1588,29 @@ function drawMetroOnMain(g,o,d){
 
 /* ===== Transport tab with interactive metro map ===== */
 let MG={from:null,to:null},mgLayer=null;
+/* ---- airport <-> hotel ---- */
+let AIRD='auto';
+const AMODE={train:'🚆',metro:'🚇',bus:'🚌',tram:'🚊',taxi:'🚕',shuttle:'🚐',ferry:'⛴️',car:'🚗'};
+function airDest(){const hs=itemsOf('hotels').filter(hasLL);if(AIRD==='auto')return U.hotel&&hasLL(U.hotel)?{he:'המלון שלי: '+U.hotel.he,lat:U.hotel.lat,lng:U.hotel.lng}:{he:'מרכז '+CFG.he,lat:CFG.center[0],lng:CFG.center[1]};if(AIRD==='c')return {he:'מרכז '+CFG.he,lat:CFG.center[0],lng:CFG.center[1]};const h=hs.find(x=>x.id===AIRD);return h?{he:h.he,lat:h.lat,lng:h.lng}:{he:'מרכז '+CFG.he,lat:CFG.center[0],lng:CFG.center[1]}}
+function airSection(){
+  const A=((typeof FACTS!=='undefined'&&FACTS&&FACTS.airports)||[]).filter(a=>a&&(a.name||a.nameHe));if(!A.length)return '';
+  const hs=itemsOf('hotels').filter(hasLL),d=airDest();
+  const sel=`<label class="sm">היעד/המוצא שלי בעיר<select data-air="dest"><option value="auto"${AIRD==='auto'?' selected':''}>${U.hotel?'🛏️ המלון שלי: '+esc(U.hotel.he):'🏙️ מרכז העיר (עד שתקבעו "המלון שלי")'}</option>${U.hotel?`<option value="c"${AIRD==='c'?' selected':''}>🏙️ מרכז העיר</option>`:''}${hs.map(h=>`<option value="${esc(h.id)}"${AIRD===h.id?' selected':''}>🏨 ${esc(h.he)}</option>`).join('')}</select></label>`;
+  const cards=A.map((a,i)=>{
+    const opts=Array.isArray(a.options)&&a.options.length?a.options:null;
+    let body;
+    if(opts){body=`<table class="atab"><tr><th>דרך</th><th>זמן</th><th>עלות</th></tr>${opts.map(o=>`<tr><td>${AMODE[o.mode]||'➡️'} <b>${esc(o.he||'')}</b>${o.note?`<br><small>${esc(o.note)}</small>`:''}${o.hours?`<br><small>🕒 ${esc(o.hours)}</small>`:''}${o.src?` <a class="src" href="${esc(o.src)}" target="_blank" rel="noopener">מקור</a>`:''}</td><td>${o.min?'כ-'+esc(o.min)+' דק׳':'—'}</td><td>${o.cost?esc(o.cost):'<small>ראו באתר המפעיל</small>'}</td></tr>`).join('')}</table>`}
+    else{const parts=String(a.toCenter||'').split(/(?<=[.;])\s+/).map(x=>x.trim()).filter(x=>x&&x!=='לא אומת');body=parts.length?`<ul class="alist">${parts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><small>מחירים מדויקים: באתרי המפעילים — לא כולם אומתו בנתונים.</small>`:'<small>אין עדיין פירוט תחבורה לשדה הזה.</small>'}
+    const dist=a.distanceKm!=null?` · כ-${a.distanceKm} ק״מ מהמרכז`:'';
+    return `<div class="aircard"><h4>✈️ ${esc(a.nameHe||a.name)}${a.iata?' ('+esc(a.iata)+')':''}<small>${dist}</small></h4>${body}${a.taxi?`<div class="note">🚕 מונית: ${esc(a.taxi)}</div>`:''}
+    <div class="mrow"><button class="btn sm" data-act="airmap" data-i="${i}" data-dir="in" data-m="transit">🗺️ מהשדה אל ${esc(d.he)} (תחבורה ציבורית)</button><button class="btn sm ghost" data-act="airmap" data-i="${i}" data-dir="in" data-m="driving">🚕 במונית/ברכב</button></div>
+    <div class="mrow"><button class="btn sm" data-act="airmap" data-i="${i}" data-dir="out" data-m="transit">🧳 מ${esc(d.he)} אל השדה (תחבורה ציבורית)</button><button class="btn sm ghost" data-act="airmap" data-i="${i}" data-dir="out" data-m="driving">🚕 במונית/ברכב</button></div></div>`}).join('');
+  return `<h2 class="ph2" style="--c:#00838f">✈️ משדה התעופה למלון ובחזרה</h2><div class="note">אפשרויות הגעה, זמנים ועלויות לכל שדה. בחרו מלון (או "המלון שלי") ולחצו על כפתור כדי לראות מסלול עדכני במפות. בדרך חזרה: כדאי לצאת לשדה לפי שעת ההמראה — בחו״ל מגיעים בדרך כלל 3 שעות לפני טיסה בינלאומית.</div>${sel}${cards}`}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.air==='dest'){AIRD=t.value;const el=$('#airSec');if(el)el.innerHTML=airSection()}});
+ACT.airmap=el=>{const a=((typeof FACTS!=='undefined'&&FACTS&&FACTS.airports)||[]).filter(x=>x&&(x.name||x.nameHe))[+el.dataset.i];if(!a)return;const d=airDest();const ap=(a.lat!=null&&a.lng!=null)?a.lat+','+a.lng:((a.name||a.nameHe)+(/airport|נמל|שדה/i.test(a.name||'')?'':' airport'));const dp=d.lat+','+d.lng;const o=el.dataset.dir==='in'?ap:dp,t=el.dataset.dir==='in'?dp:ap;window.open('https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(t)+'&travelmode='+el.dataset.m,'_blank','noopener')};
 R.transport=p=>{
   const L1=Object.entries(METRO.lines);
-  p.innerHTML=`<h2 class="ph2" style="--c:#1565c0">🚇 מפת המטרו של באקו</h2>
+  p.innerHTML=`<div id="airSec">${airSection()}</div><h2 class="ph2" style="--c:#1565c0">🚇 מפת המטרו של באקו</h2>
   <div class="note">${esc(CFG.metroSummary)}. הקישו על תחנה לפרטים: קווים, כיוונים ומקומות מעניינים בסביבה (עם תמונות). לחצו ⛶ למסך מלא.</div>
   <div id="mmapwrap"><div class="mapbar"><button class="btn sm" data-act="mfs" id="mfsBtn">⛶ מסך מלא</button><button class="btn sm ghost" data-act="mreset">↩️ כל הרשת</button></div><div id="mmap" class="lmap"></div></div>
   <div class="legend">${(()=>{const seen={};return L1.filter(([k,l])=>{const b=l.he.replace(/ \(ענף \d+\)/,'');if(seen[b])return false;seen[b]=1;return true})})().map(([k,l])=>`<div class="lg"><span class="lb" style="background:${l.color};color:${k==='yellow'?'#222':'#fff'}">${esc(l.he.replace(/ \(ענף \d+\)/,''))}</span><span>${esc(l.pt)}: <b>${esc(METRO.he[l.a]||l.a)}</b> ⇄ <b>${esc(METRO.he[l.b]||l.b)}</b> <small class="ltr">(${esc(l.a)} ⇄ ${esc(l.b)})</small></span></div>`).join('')}<div class="lg"><span class="lb" style="background:#222">●</span><span>תחנת החלפה בין קווים</span></div></div>
@@ -1604,7 +1657,7 @@ const INTERESTS=[['history','🏛️ היסטוריה'],['art','🎨 אמנות 
 const PACES={relaxed:['רגוע (3 עצירות ביום)',300,3],normal:['מאוזן (4 עצירות)',380,4],intense:['אינטנסיבי (5 עצירות)',460,5]};
 const DAYCOL=['#e63946','#1d7bd8','#2a9d5c','#f4a300','#8e44ad','#e67e22','#16a085','#c2185b','#34495e','#7f8c8d'];
 let CUR=U.draft||null,RDAY='all',RLYR=null;
-const wiz=()=>Object.assign({name:'',start:todayISO(),days:3,adults:2,kids:0,ages:'',pace:'normal',low:false,interests:['history','view','food'],hotel:'my',startTime:'09:30'},U.ui.wiz||{});
+const wiz=()=>Object.assign({name:'',start:todayISO(),days:3,adults:2,kids:0,ages:'',pace:'normal',low:false,interests:['history','view','food'],hotel:'my',startTime:'09:30',arrTime:'',depTime:'',postLand:180,airMargin:180,airTravel:60,priceLvl:'mid',flight:'',hotelNight:'',lunch:'',dinner:'',trans:'',extra:'',mine:false,fill:true,picks:{},dayStart:{}},U.ui.wiz||{});
 function setWiz(k,v){U.ui.wiz=Object.assign(wiz(),{[k]:v});saveU()}
 function ptOf(it){if(it.lat!=null&&it.lng!=null)return it;const p=it.ref?placeById(it.ref):null;return p}
 function itemOf(x){return x.ref?(placeById(x.ref)||findItem(x.ref)):null}
@@ -1629,47 +1682,123 @@ function genRoute(o){
   // day-trip units by zone
   const units={};trips.forEach(s=>{const k=['sintra','cascais'].includes(s.zone)?s.zone:s.id;(units[k]=units[k]||[]).push(s)});
   let unitList=Object.values(units).map(arr=>({arr:arr.sort((a,b)=>sc(b)-sc(a)).slice(0,arr.length>1?(o.pace==='relaxed'?2:3):1),score:Math.max(...arr.map(x=>sc(x)))})).sort((a,b)=>b.score-a.score);
-  const nTrips=days>=3?Math.min(Math.floor(days/3),2):0;unitList=unitList.slice(0,nTrips);
+  const nTrips=(days>=3&&!o.mine)?Math.min(Math.floor(days/3),2):0;unitList=unitList.slice(0,nTrips);
   const tripDay={};
   unitList.forEach(u=>{let best=-1,bv=1e9;dates.forEach((d,i)=>{if(i===0||tripDay[i]||u.arr.some(s=>isClosedOn(s,d)))return;const w=wxDay(d),v=(w?w.rain:20)+(i===1?-3:0);if(v<bv){bv=v;best=i}});if(best>=0)tripDay[best]=u});
   const secondary=[...itemsOf('markets'),...itemsOf('shopping')].filter(x=>hasLL(x)&&!U.hidden[x.id]);
   const rests=itemsOf('restaurants').filter(x=>hasLL(x)&&!U.hidden[x.id]);
   const usedR=new Set();
   const nearestRest=(pt,iso,pred)=>{const c=rests.filter(r=>!usedR.has(r.id)&&openOn(r,iso)&&pred(r)).sort((a,b)=>km([pt.lat,pt.lng],[a.lat,a.lng])-km([pt.lat,pt.lng],[b.lat,b.lng]));const r=c[0];if(r)usedR.add(r.id);return r};
-  const out={id:uid(),name:o.name||('טיול בבאקו — '+days+' ימים'),start:o.start,pax:{adults:+o.adults,kids:+o.kids,ages:o.ages},prefs:{interests:o.interests,pace:o.pace,low},hotel:hp,links:[],created:Date.now(),days:[]};
+  const vt=v=>/^\d{1,2}:\d{2}$/.test(v||'')?hmToMin(v):null;
+  const ARR=vt(o.arrTime),DEP=vt(o.depTime),POST=+o.postLand||180,AM=+o.airMargin||180,AT=+o.airTravel||60,CHK=30;
+  const out={id:uid(),name:o.name||('טיול בבאקו — '+days+' ימים'),start:o.start,pax:{adults:+o.adults,kids:+o.kids,ages:o.ages},prefs:{interests:o.interests,pace:o.pace,low},air:{arr:ARR!=null?o.arrTime:'',dep:DEP!=null?o.depTime:'',post:POST,margin:AM,travel:AT},costIn:costInputs(o),hotel:hp,links:[],created:Date.now(),days:[]};
   dates.forEach((iso,i)=>{
-    const day={date:iso,start:o.startTime||'09:30',items:[]};
+    const first=i===0&&ARR!=null,lastD=i===days-1&&DEP!=null;
+    const dsv=o.mine&&o.dayStart&&o.dayStart[i]&&/^\d{1,2}:\d{2}$/.test(o.dayStart[i])?o.dayStart[i]:null;
+    const readyAt=first?ARR+POST:hmToMin(dsv||o.startTime||'09:30');
+    const endLim=lastD?DEP-AM-AT-CHK:21*60+30;
+    const avail=Math.max(0,endLim-readyAt);
+    const wantL=readyAt<=13*60&&endLim>=14*60,wantD=endLim>=20*60+30&&readyAt<=19*60;
+    const sitesBudget=Math.min(budget,avail-(wantL?75:0)-(wantD?105:0)-20);
+    const maxN2=Math.max(0,Math.min(maxN,Math.floor(sitesBudget/80)));
+    const day={date:iso,start:first?o.arrTime:(dsv||o.startTime||'09:30'),items:[],limit:hm(Math.max(0,endLim))};
     if(tripDay[i]){const u=tripDay[i];u.arr.forEach(s=>{used.add(s.id);day.items.push({ref:s.id,dur:Math.min(s.vis||120,150),mode:null,note:'',trip:true})});day.note='טיול יום מחוץ לעיר — צאו מוקדם. לבדוק שעות וכרטיסים מראש.'}
+    else if(o.mine){
+      const ids=[...new Set(((o.picks||{})[i])||[])];const its=ids.map(id=>placeById(id)||findItem(id)).filter(Boolean);
+      const restAll=new Set(itemsOf('restaurants').map(r=>r.id));
+      const pr=its.filter(x=>restAll.has(x.id)),ps=its.filter(x=>!restAll.has(x.id));
+      const withLL=ps.filter(hasLL),noLL=ps.filter(x=>!hasLL(x));
+      let cur=hp;const ordered=[];const left=withLL.slice();while(left.length){left.sort((a,b)=>km([cur.lat,cur.lng],[a.lat,a.lng])-km([cur.lat,cur.lng],[b.lat,b.lng]));const n=left.shift();ordered.push(n);cur=n}
+      ordered.concat(noLL).forEach(x=>{used.add(x.id);day.items.push({ref:x.id,dur:x.vis||60,mode:null,note:'',mine:true})});
+      let tot=ordered.concat(noLL).reduce((a,x)=>a+(x.vis||60),0);
+      const added=[];
+      if(o.fill!==false&&ordered.length){
+        const anchor=ordered[Math.floor(ordered.length/2)];
+        const extra=city.filter(x=>!used.has(x.id)&&hasLL(x)&&openOn(x,iso)&&fitsWin(x,readyAt,endLim)).map(x=>({x,v:sc(x,iso)-km([anchor.lat,anchor.lng],[x.lat,x.lng])*(low?4:2.2)})).sort((a,b)=>b.v-a.v);
+        const room=Math.max(0,sitesBudget-tot);let used2=0;
+        for(const r of extra){if(ordered.length+added.length>=maxN2)break;const d=km([anchor.lat,anchor.lng],[r.x.lat,r.x.lng]);if(d>(low?1.5:2.5))continue;if(used2+(r.x.vis||60)>room)continue;added.push(r.x);used2+=(r.x.vis||60)}
+        added.forEach(x=>{used.add(x.id);day.items.push({ref:x.id,dur:x.vis||60,mode:null,note:'הצעה להשלמה',added:true})});
+      }
+      const all=ordered.concat(added);
+      pr.forEach(r=>{usedR.add(r.id)});
+      let wl=pr.find(r=>true),dl=pr[1]||null;
+      const lunchPick=pr.length&&readyAt<=13*60?pr[0]:null,dinPick=pr.length>(lunchPick?1:0)?pr[lunchPick?1:0]:(pr.length&&!lunchPick?pr[0]:null);
+      const mid=all[Math.min(1,all.length-1)]||hp;
+      const lunch=lunchPick||(wantL&&o.fill!==false?nearestRest(mid,iso,r=>tierOf(r)<=2&&r.sub!==NIGHT&&r.sub!=='fine'):null);
+      if(lunch){let idx=0,t=readyAt;for(let j=0;j<day.items.length;j++){t+=day.items[j].dur+25;if(t>=12*60+20){idx=j+1;break}idx=j+1}day.items.splice(Math.min(idx,day.items.length),0,{ref:lunch.id,dur:60,mode:null,note:lunchPick?'ארוחת צהריים (לפי בחירתך)':'ארוחת צהריים (הצעה)',at:'13:00',meal:true})}
+      const last=all[all.length-1]||hp;
+      const dn=dinPick||(wantD&&o.fill!==false?nearestRest(last,iso,r=>r.sub!=='cafe'&&r.sub!=='market'):null);
+      if(dn)day.items.push({ref:dn.id,dur:90,mode:null,note:dinPick?'ארוחת ערב (לפי בחירתך)':'ארוחת ערב (הצעה)',at:'19:30',meal:true});
+      day.note=ids.length?('תכננתי את היום לפי הבחירה שלך'+(added.length?' והשלמתי '+added.length+' הצעות קרובות':'')+'. הסדר, ההליכה/נסיעה בין המקומות והעלות חושבו אוטומטית — אפשר לשנות כל דבר.'):'לא נבחרו מקומות ליום הזה'+(o.fill!==false?' — הוצעו לך מקומות לפי תחומי העניין.':'. אפשר להוסיף מקומות ידנית.');
+      if(!ids.length&&o.fill!==false){const open=city.filter(x=>!used.has(x.id)&&openOn(x,iso)&&fitsWin(x,readyAt,endLim)).sort((a,b)=>sc(b,iso)-sc(a,iso));const a0=open[0];if(a0){const pk=[a0];open.slice(1).filter(x=>km([a0.lat,a0.lng],[x.lat,x.lng])<2.5).slice(0,Math.max(0,maxN2-1)).forEach(x=>pk.push(x));pk.forEach(x=>{used.add(x.id);day.items.unshift({ref:x.id,dur:x.vis||60,mode:null,note:'הצעה',added:true})})}}
+    }
     else{
-      const open=city.filter(s=>!used.has(s.id)&&openOn(s,iso)).concat(secondary.filter(s=>!used.has(s.id)&&openOn(s,iso)&&s.sub!=='seasonal').map(s=>Object.assign({prio:3,vis:60,tags:['shopping'],_sec2:1},s)));
+      const open=(maxN2<1?[]:city).filter(s=>!used.has(s.id)&&openOn(s,iso)&&fitsWin(s,readyAt,endLim)).concat((maxN2<1?[]:secondary).filter(s=>!used.has(s.id)&&openOn(s,iso)&&s.sub!=='seasonal'&&fitsWin(s,readyAt,endLim)).map(s=>Object.assign({prio:3,vis:60,tags:['shopping'],_sec2:1},s)));
       const sorted=open.sort((a,b)=>sc(b,iso)-sc(a,iso));let picks=[];
       if(sorted.length){const anchor=sorted[0];picks=[anchor];let tot=anchor.vis||60;
         const rest=sorted.slice(1).map(s=>({s,v:sc(s,iso)-km([anchor.lat,anchor.lng],[s.lat,s.lng])*(low?4:2.2)})).sort((a,b)=>b.v-a.v);
-        for(const r of rest){if(picks.length>=maxN)break;const d=km([anchor.lat,anchor.lng],[r.s.lat,r.s.lng]);if(d>(low?1.8:3.2))continue;if(tot+(r.s.vis||60)>budget)continue;picks.push(r.s);tot+=r.s.vis||60}
+        for(const r of rest){if(picks.length>=maxN2)break;const d=km([anchor.lat,anchor.lng],[r.s.lat,r.s.lng]);if(d>(low?1.8:3.2))continue;if(tot+(r.s.vis||60)>sitesBudget)continue;picks.push(r.s);tot+=r.s.vis||60}
       }
       // order by nearest neighbour from hotel
       let cur=hp;const ordered=[];const left=picks.slice();while(left.length){left.sort((a,b)=>km([cur.lat,cur.lng],[a.lat,a.lng])-km([cur.lat,cur.lng],[b.lat,b.lng]));const n=left.shift();ordered.push(n);cur=n}
       ordered.forEach(s=>{used.add(s.id);day.items.push({ref:s.id,dur:s.vis||60,mode:null,note:''})});
       // lunch & dinner
       const mid=ordered[Math.min(1,ordered.length-1)]||hp;
-      const lunch=nearestRest(mid,iso,r=>['₼','₼₼'].includes(r.pl)&&r.sub!==NIGHT&&r.sub!=='fine');
-      if(lunch){let idx=0,t=hmToMin(day.start);for(let j=0;j<day.items.length;j++){t+=day.items[j].dur+25;if(t>=12*60+20){idx=j+1;break}idx=j+1}day.items.splice(Math.min(idx,day.items.length),0,{ref:lunch.id,dur:60,mode:null,note:'ארוחת צהריים',at:'13:00',meal:true})}
+      const lunch=!wantL?null:nearestRest(mid,iso,r=>tierOf(r)<=2&&r.sub!==NIGHT&&r.sub!=='fine');
+      if(lunch){let idx=0,t=readyAt;for(let j=0;j<day.items.length;j++){t+=day.items[j].dur+25;if(t>=12*60+20){idx=j+1;break}idx=j+1}day.items.splice(Math.min(idx,day.items.length),0,{ref:lunch.id,dur:60,mode:null,note:'ארוחת צהריים',at:'13:00',meal:true})}
       const wantFado=!!NIGHT&&o.interests.includes('nightlife')&&!kids&&(i%2===1||[5,6].includes(dow(iso)));
       const last=ordered[ordered.length-1]||hp;
-      const dn=nearestRest(wantFado?last:hp,iso,r=>wantFado?(NIGHT&&r.sub===NIGHT):(r.sub!=='cafe'&&r.sub!=='market'));
+      const dn=!wantD?null:nearestRest(wantFado?last:hp,iso,r=>wantFado?(NIGHT&&r.sub===NIGHT):(r.sub!=='cafe'&&r.sub!=='market'));
       if(dn)day.items.push({ref:dn.id,dur:90,mode:null,note:wantFado?CFG.nightNote:'ארוחת ערב',at:'19:30',meal:true});
     }
+    if(first){day.items.unshift({title:'✈️ נחיתה ב-'+o.arrTime+' · בקרת גבולות, מזוודות, נסיעה למלון והתארגנות',dur:POST,mode:null,note:'',at:o.arrTime});if(avail<120)day.note='יום הגעה: נשאר מעט זמן אחרי ההתארגנות — מומלץ סיבוב קצר באזור המלון וארוחת ערב.'}
+    if(lastD){day.items.push({title:'🧳 עזיבת המלון ונסיעה לשדה (כ-'+AT+' דק׳ + '+CHK+' דק׳ צ׳ק-אאוט)',dur:AT+CHK,mode:null,note:'',at:hm(DEP-AM-AT-CHK)});day.items.push({title:'🛫 המראה '+o.depTime+' (בשדה כבר '+(AM/60)+' שעות לפני)',dur:0,mode:null,note:'',at:o.depTime})}
     out.days.push(day);
   });
   return out;
 }
+const tierOf=r=>r.pl?Math.round(String(r.pl).length/Math.max(1,CFG.sym.length)):(+r.price||2);
+function fitsWin(s,a,b){const hr=hoursRange(s);if(!hr)return true;return hr.c>a+45&&hr.o<b-45}
+const OPENRX=/(\d{1,2}):(\d{2})\s*[–\-]\s*(\d{1,2}):(\d{2})/g;
+function hoursRange(it){const t=it&&it.hours;if(!t||/ראו באתר|לפי אתר|לפי הצגה|24/.test(t))return null;const seen=new Set(),arr=[];let m;OPENRX.lastIndex=0;while((m=OPENRX.exec(t))){const o=+m[1]*60+ +m[2];let c=+m[3]*60+ +m[4];if(c<=o)c+=1440;const k=o+'-'+c;if(!seen.has(k)){seen.add(k);arr.push([o,c])}}return arr.length===1?{o:arr[0][0],c:arr[0][1]}:null}
+/* cost estimate */
+const LVLM={low:.7,mid:1,high:1.6,vhigh:2.3};
+function nice(v){if(!isFinite(v)||v<=0)return '';const e=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1));return String(Math.round(v/e)*e)}
+function costInputs(o){const r=fxRate(),m=LVLM[o.priceLvl]||1;const g=(k,ils)=>o[k]!==''&&o[k]!=null&&!isNaN(+o[k])?+o[k]:(r?+nice(ils*m/r):null);
+  return {lunch:g('lunch',60),dinner:g('dinner',110),trans:g('trans',30),extra:g('extra',40),flight:o.flight===''||o.flight==null?null:+o.flight,hotelNight:o.hotelNight===''||o.hotelNight==null?null:+o.hotelNight,lvl:o.priceLvl||'mid'}}
+const CURRX=/(?:[£₼$¥₽₼₾]|kr|SEK|NOK|EUR|USD|GBP|JPY)\s?(\d[\d,.']*)|(\d[\d,.']*)\s?(?:[£₼$¥₽₼₾]|kr\b|SEK|NOK|EUR|USD|GBP|JPY|יורו|דולר(?:ים)?|קרונות|קרונה|ליש"ט|ליש״ט|ין\b)/g;
+function num(t){t=String(t).replace(/['\s]/g,'');if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else if(/,\d{1,2}$/.test(t))t=t.replace(',','.');return parseFloat(t)}
+function entryCost(it){if(!it)return null;const t=String(it.price||'');if(!t)return null;const free0=/^\s*(חינם|כניסה חופשית|כניסה חינם)/.test(t);
+  if(free0&&!/מבוגר/.test(t))return {lo:0,hi:0};
+  const segs=t.split(/\s·\s|;|\n|\|/);const seg=segs.find(x=>/מבוגר/.test(x))||segs.find(x=>/\d/.test(x));if(!seg)return /חינם/.test(t)?{lo:0,hi:0}:null;
+  const am=[];let m;CURRX.lastIndex=0;while((m=CURRX.exec(seg))){const v=num(m[1]||m[2]);if(isFinite(v))am.push(v)}
+  if(!am.length)return null;const a=am.slice(0,2);return {lo:Math.min(...a),hi:Math.max(...a)}}
+function routeCost(c){const ci=c.costIn||{},eq=c.pax.adults+.5*c.pax.kids,days=c.days;let sites=0,siteHi=0,unk=[],lunch=0,dinner=0,activeDays=0;
+  days.forEach(d=>{let act=false;d.items.forEach(x=>{const it=itemOf(x);if(!it)return;act=true;if(x.meal){if(hmToMin(x.at||'13:00')<16*60)lunch++;else dinner++;return}
+    const k=entryCost(it);if(k){sites+=(k.lo+k.hi)/2*eq;siteHi+=k.hi*eq}else if(it.sec==='sites'||/^s_/.test(it.id||x.ref||''))unk.push(it.he)});if(act)activeDays++});
+  const pax=eq,tr=(ci.trans||0)*pax*activeDays,fo=((ci.lunch||0)*lunch+(ci.dinner||0)*dinner)*pax,ex=(ci.extra||0)*pax*activeDays;
+  const trip=sites+tr+fo+ex,nights=Math.max(0,days.length-1),hotel=(ci.hotelNight||0)*nights,r=fxRate();
+  return {sites,tr,fo,ex,trip,hotel,nights,unk,lunch,dinner,flight:ci.flight||0,rate:r,eq}}
+const fmtN=n=>Math.round(n).toLocaleString('en-US');
+function costHTML(c){const k=routeCost(c),ci=c.costIn||{},S=CFG.sym,r=k.rate;const il=v=>r?' <small>(₪'+fmtN(v*r)+')</small>':'';
+  const f=(key,lab)=>`<label>${lab}<input type="number" min="0" inputmode="numeric" class="sm" data-rc="${key}" value="${ci[key]==null?'':ci[key]}"></label>`;
+  const row=(l,v)=>`<tr><td>${l}</td><td class="ltr">${S}${fmtN(v)}${il(v)}</td></tr>`;
+  const tot=k.trip+k.hotel,ils=r?tot*r+k.flight:null;
+  return `<h3 class="h3 noprint">💰 הערכת עלות</h3><div class="costbox"><div class="note">הערכה גסה בלבד. מחירי הכניסה נלקחו מהנתונים של האתרים באפליקציה (בממוצע הטווח; ילדים בחצי מחיר). ארוחת בוקר מוגדרת כחלק מהמלון. את מחירי האוכל, התחבורה והקניות אפשר לשנות כאן — ברירת המחדל היא הנחת עבודה כללית לפי רמת המחירים שנבחרה ולא מחירון של העיר.</div>
+  <div class="two noprint">${f('lunch','צהריים לאדם ('+S+')')}${f('dinner','ערב לאדם ('+S+')')}</div><div class="two noprint">${f('trans','תחבורה ליום לאדם ('+S+')')}${f('extra','קניות ושונות ליום לאדם ('+S+')')}</div><div class="two noprint">${f('hotelNight','מלון ללילה ('+S+')')}<label>טיסות כולל (₪)<input type="number" min="0" inputmode="numeric" class="sm" data-rc="flight" value="${ci.flight==null?'':ci.flight}"></label></div>
+  <table class="ctab"><tr><th>סעיף</th><th>סכום</th></tr>${row('אתרים ואטרקציות',k.sites)}${row('אוכל (צהריים וערב: '+k.lunch+' + '+k.dinner+' ארוחות)',k.fo)}${row('תחבורה',k.tr)}${row('קניות ושונות',k.ex)}<tr class="sub"><td><b>סה״כ הטיול (בלי מלון וטיסה)</b></td><td class="ltr"><b>${S}${fmtN(k.trip)}</b>${il(k.trip)}</td></tr>
+  ${ci.hotelNight?row('מלון ('+k.nights+' לילות)',k.hotel):''}${k.flight?`<tr><td>טיסות</td><td class="ltr">₪${fmtN(k.flight)}</td></tr>`:''}
+  <tr class="tot"><td><b>סה״כ כולל מלון וטיסה</b></td><td class="ltr"><b>${S}${fmtN(tot)}${k.flight&&r?' + ₪'+fmtN(k.flight):''}</b>${ils!=null?' <b>= ₪'+fmtN(ils)+'</b>':''}</td></tr></table>
+  ${k.unk.length?`<small>אין מחיר ידוע ל: ${esc(k.unk.slice(0,6).join(', '))}${k.unk.length>6?' ועוד':''} — לא נכללו בחישוב.</small>`:''}${r?'':'<small>אין שער המרה זמין כרגע — אפשר להזין שער ידני בלשונית "התראות ומטבע".</small>'}<small>לא כלול: נסיעה מהשדה ואליו, ביטוח, ביקורים בתשלום מעבר למחירים שבאפליקציה.</small></div>`}
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.rc;if(!k||!CUR)return;CUR.costIn=CUR.costIn||{};CUR.costIn[k]=t.value===''?null:+t.value;persistDraft();const h=$('#costBox');if(h)h.innerHTML=costHTML(CUR)});
 /* timing: compute start/end & legs for a day */
 function dayCalc(day){
   let t=hmToMin(day.start||'09:30'),prev=CUR&&CUR.hotel?CUR.hotel:{lat:CFG.center[0],lng:CFG.center[1],he:'מרכז '+CFG.he};const rows=[];
   day.items.forEach((x,i)=>{const it=itemOf(x),p=it&&hasLL(it)?it:null;let leg=null;
     if(p&&prev&&prev.lat!=null){const d=km([prev.lat,prev.lng],[p.lat,p.lng]);const mode=x.mode||autoMode(prev,p,CUR&&CUR.prefs&&CUR.prefs.low,!!x.trip);leg=d<0.05?null:{mode,d,min:travelMin(mode,d),auto:!x.mode}}
     let s=t+(leg?leg.min:0);if(x.at){const a=hmToMin(x.at);if(a>s)s=a}
-    const e=s+(+x.dur||0);rows.push({x,it,leg,s,e});t=e;if(p)prev=p});
+    const hr=it&&x.ref&&!x.meal?hoursRange(it):null;let wait=0;if(hr&&s<hr.o){wait=hr.o-s;s=hr.o}
+    const e=s+(+x.dur||0);rows.push({x,it,leg,s,e,hr,wait});t=e;if(p)prev=p});
   return rows;
 }
 const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
@@ -1677,6 +1806,22 @@ function dayEndHM(day){const r=dayCalc(day);return r.length?hm(r[r.length-1].e):
 
 /* ---- wizard + editor UI ---- */
 R.routes=p=>{p.innerHTML=`<h2 class="ph2" style="--c:#e67e22">📅 מסלולים מומלצים</h2><div id="rtWiz"></div><div id="rtSaved"></div><div id="rtEditor"></div>`;renderWiz();renderSaved();renderEditor()};
+function mineHTML(w){
+  let h=`<label class="chk mine"><input type="checkbox" data-wz="mine"${w.mine?' checked':''}> 🎯 אני בוחר/ת בעצמי שעת יציאה ומקומות לכל יום — האפליקציה תשלים את השאר (תחבורה, עלויות, הסעדה, אזהרות)</label>`;
+  if(!w.mine)return h;
+  const n=Math.max(1,Math.min(10,+w.days||1));
+  h+=`<div class="minebox">`;
+  for(let i=0;i<n;i++){
+    const ids=(w.picks&&w.picks[i])||[];
+    h+=`<div class="pickday"><div class="two"><b>יום ${i+1}</b><label>שעת יציאה מהמלון ${timeField('wzds'+i,(w.dayStart&&w.dayStart[i])||'',`data-wzds="${i}" placeholder="${esc(w.startTime||'09:30')}"`)}</label></div>
+    <div class="chips">${ids.map(id=>{const it=placeById(id)||findItem(id);return it?`<span class="chip on pk">${esc(it.he)} <b data-act="wzunpick" data-i="${i}" data-id="${esc(id)}" aria-label="הסרה">✕</b></span>`:''}).join('')}<button type="button" class="chip" data-act="wzpick" data-i="${i}">➕ בחירת מקומות (${ids.length})</button></div></div>`}
+  h+=`<label class="chk"><input type="checkbox" data-wz="fill"${w.fill!==false?' checked':''}> להשלים אוטומטית: ארוחות, מקומות קרובים נוספים וימים שלא בחרתי להם כלום</label></div>`;
+  return h}
+function setPicks(i,ids){const w=wiz(),pk=Object.assign({},w.picks||{});pk[i]=ids;setWiz('picks',pk)}
+ACT.wzpick=el=>{const i=+el.dataset.i,w=wiz();openPicker(ids=>{setPicks(i,ids);renderWiz();const d=$('#rtWiz details');d&&(d.open=true)},'מקומות ליום '+(i+1),false,((w.picks||{})[i])||[])};
+ACT.wzunpick=el=>{const i=+el.dataset.i,w=wiz();setPicks(i,(((w.picks||{})[i])||[]).filter(x=>x!==el.dataset.id));renderWiz();const d=$('#rtWiz details');d&&(d.open=true)};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.wzds!=null){const w=wiz(),ds=Object.assign({},w.dayStart||{});ds[t.dataset.wzds]=t.value;setWiz('dayStart',ds)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.wz==='mine'||t.dataset.wz==='days'))setTimeout(()=>{renderWiz();const d=$('#rtWiz details');d&&(d.open=true)},0)});
 function renderWiz(){
   const w=wiz(),h=$('#rtWiz');if(!h)return;
   h.innerHTML=`<details class="acc wizbox" ${CUR?'':'open'}><summary>✨ יצירת מסלול חדש (1–10 ימים)</summary><div class="wiz">
@@ -1688,6 +1833,15 @@ function renderWiz(){
   <label class="chk"><input type="checkbox" data-wz="low"${w.low?' checked':''}> פחות הליכה ופחות עליות (מתאים לקשישים/עגלות)</label>
   <div class="lab">תחומי עניין</div><div class="chips">${INTERESTS.map(([k,l])=>`<button type="button" class="chip${w.interests.includes(k)?' on':''}" data-act="wzint" data-k="${k}">${l}</button>`).join('')}</div>
   <div class="two"><label>מלון / נקודת יציאה<select data-wz="hotel">${U.hotel?`<option value="my"${w.hotel==='my'?' selected':''}>🛏️ המלון שלי: ${esc(U.hotel.he)}</option>`:''}<option value="none"${w.hotel==='none'||(!U.hotel&&w.hotel==='my')?' selected':''}>מרכז העיר (${CFG.centerHe})</option>${itemsOf('hotels').filter(h=>hasLL(h)).map(h=>`<option value="${h.id}"${w.hotel===h.id?' selected':''}>${esc(h.he)}</option>`).join('')}</select></label><label>שעת התחלה ביום ${timeField('wzTime',w.startTime,'data-wz="startTime"')}</label></div>
+  ${mineHTML(w)}
+  <div class="lab">✈️ טיסות (לא חובה — מקצר את היום הראשון והאחרון בהתאם)</div>
+  <div class="two"><label>שעת נחיתה (ביום הראשון) ${timeField('wzArr',w.arrTime,'data-wz="arrTime"')}</label><label>שעת המראה חזרה (ביום האחרון) ${timeField('wzDep',w.depTime,'data-wz="depTime"')}</label></div>
+  <div class="two"><label>מנחיתה עד שמוכנים לטייל<select data-wz="postLand">${[[150,'2.5 שעות'],[180,'3 שעות'],[240,'4 שעות'],[300,'5 שעות']].map(([v,l])=>`<option value="${v}"${+w.postLand===v?' selected':''}>${l}</option>`).join('')}</select></label><label>להגיע לשדה לפני ההמראה<select data-wz="airMargin">${[[60,'שעה'],[120,'שעתיים'],[180,'3 שעות']].map(([v,l])=>`<option value="${v}"${+w.airMargin===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label>זמן נסיעה מהמלון לשדה (דקות)<input type="number" min="10" max="240" inputmode="numeric" data-wz="airTravel" value="${w.airTravel}"></label>
+  <small>ההכנה אחרי הנחיתה כוללת בקרת גבולות, מזוודות, נסיעה למלון ומנוחה קצרה. לפני ההמראה נחשבים: נסיעה לשדה, עזיבת המלון (30 דקות) והזמן בשדה.</small>
+  <div class="lab">💰 הערכת עלות (לא חובה)</div>
+  <div class="two"><label>רמת מחירים<select data-wz="priceLvl">${[['low','חסכוני'],['mid','בינוני'],['high','גבוה'],['vhigh','גבוה מאוד']].map(([v,l])=>`<option value="${v}"${w.priceLvl===v?' selected':''}>${l}</option>`).join('')}</select></label><label>טיסות לכל הנוסעים (₪)<input type="number" min="0" inputmode="numeric" data-wz="flight" value="${w.flight}" placeholder="אם ידוע"></label></div>
+  <label>מלון ללילה (${CFG.sym}, לחדר)<input type="number" min="0" inputmode="numeric" data-wz="hotelNight" value="${w.hotelNight}" placeholder="אם ידוע"></label>
   <button class="btn big" data-act="wzgo">🪄 צרו מסלול</button><small>המסלול מתחשב בימי סגירה (למשל מוזיאונים בימי שני), בתחזית, בקצב וברכב. אפשר לערוך הכול אחר כך.</small></div></details>`;
 }
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.wz){const k=t.dataset.wz;setWiz(k,t.type==='checkbox'?t.checked:(t.type==='number'?+t.value:t.value))}});
@@ -1710,6 +1864,10 @@ ACT.rtnew=()=>{if(CUR&&!confirm('לסגור את המסלול הנוכחי? שי
 function dayWarn(day,rows){
   const w=[];const iso=day.date,hol=holidayName(iso);if(hol)w.push('🎌 חג ציבורי: '+hol+' — בדקו שעות פתיחה');
   const closed=rows.filter(r=>r.it&&isClosedOn(r.it,iso)&&!r.it.rec);if(closed.length)w.push('⛔ סגור ביום זה: '+closed.map(r=>r.it.he).join(', ')+' — החליפו יום או מקום');
+  rows.forEach(r=>{if(r.hr&&r.e>r.hr.c)w.push('⏰ '+r.it.he+': לפי הנתונים פתוח '+hm(r.hr.o)+'–'+hm(r.hr.c%1440)+' — ייתכן שלא תספיקו, כדאי להקדים או לקצר');if(r.wait>=20)w.push('⏳ '+r.it.he+': נפתח ב-'+hm(r.hr.o)+' — צפויה המתנה של כ-'+r.wait+' דק׳ (אפשר להקדים מקום אחר)')});
+  if(day.limit&&CUR&&CUR.air&&CUR.air.dep&&iso===CUR.days[CUR.days.length-1].date){const le=rows.filter(r=>r.it).slice(-1)[0];if(le&&le.e>hmToMin(day.limit))w.push('🛫 העצירות האחרונות מסתיימות אחרי '+day.limit+' — זה עלול להצמיד אתכם לטיסה. כדאי לקצר.')}
+  try{const ev=(EVENTS||[]).filter(e=>e.start&&e.start<=iso&&(e.end||e.start)>=iso).slice(0,3);if(ev.length)w.push('🎭 אירועים ביום הזה: '+ev.map(e=>e.he+(e.place?' ('+e.place+')':'')).join(' · '))}catch(e){}
+  const fr=rows.filter(r=>r.it&&typeof r.it.free==='string'&&/^s_/.test(r.it.id||'')&&/(ראשון|שישי|שבת|שני|שלישי|רביעי|חמישי|חודש|חינם)/.test(r.it.free)).slice(0,3);if(fr.length)w.push('🎟️ הנחות וימי חינם: '+fr.map(r=>r.it.he+' — '+String(r.it.free).slice(0,90)).join(' · '));
   const wd=wxDay(iso);if(wd&&wd.rain>=60&&rows.filter(r=>r.it&&r.it.outdoor).length>=2)w.push('☔ צפוי גשם ('+wd.rain+'%) — כדאי להוסיף פעילות מקורה');
   if(wd&&wd.max>=32)w.push('🥵 חם מאוד ('+Math.round(wd.max)+'°) — מומלץ להקדים לבוקר ולנוח בצהריים');
   return w;
@@ -1734,6 +1892,7 @@ function renderEditor(){
    <div class="noprint">${dayTabs}</div>
    <div class="rmapw noprint"><div class="mapbar"><button class="btn sm ghost" data-act="rtfs" id="rtfsBtn">⛶ מסך מלא</button></div><div id="rmap" class="lmap"></div></div>
    ${list}
+   <div id="costBox">${costHTML(CUR)}</div>
    <h3 class="h3 noprint">📎 מסמכים, תמונות וקישורים למסלול</h3><div class="note noprint">הוסיפו קישור (כרטיסים, הזמנות, תמונות בענן וכו׳) עם תיאור קצר.</div>
    <div class="links">${links||'<small class="noprint">אין קישורים עדיין.</small>'}</div>
    <form class="lkform noprint" data-submit="rtaddlink"><input name="t" placeholder="כותרת (למשל: כרטיסי ז׳רונימוש)"><input name="u" class="ltr" placeholder="https://..."><input name="d" placeholder="תיאור"><button class="btn sm" type="submit">➕ הוספה</button></form>`;
@@ -1745,7 +1904,7 @@ function rtRow(r,di,i){
   const closed=it&&isClosedOn(it,CUR.days[di].date)&&!it.rec;
   return `<div class="rti${x.meal?' meal':''}${closed?' bad':''}"><div class="rtt ltr">${hm(r.s)}</div><div class="rtb">
    ${r.leg?`<div class="leg"><select data-rt="mode" data-d="${di}" data-i="${i}">${Object.entries(MODES).map(([k,v])=>`<option value="${k}"${k===mode?' selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select><small>${r.leg.d.toFixed(1)} ק״מ · כ-${r.leg.min} דק׳${r.leg.auto?' (אוטומטי)':''}</small></div>`:''}
-   <div class="rtn"><b>${ic} ${esc(name)}</b>${it&&it.en?`<small class="ltr"> ${esc(it.en)}</small>`:''}${closed?' <span class="bg red">סגור ביום זה</span>':''}</div>
+   <div class="rtn"><b>${ic} ${esc(name)}</b>${r.hr?` <small class="ltr">⏰ ${hm(r.hr.o)}–${hm(r.hr.c%1440)}</small>`:''}${it&&it.en?`<small class="ltr"> ${esc(it.en)}</small>`:''}${closed?' <span class="bg red">סגור ביום זה</span>':''}</div>
    <div class="rtf noprint"><label>משך (דק׳)<input type="number" inputmode="numeric" class="sm" min="0" data-rt="dur" data-d="${di}" data-i="${i}" value="${x.dur||0}"></label><label>שעה קבועה${timeField('at_'+di+'_'+i,x.at||'',`data-rt="at" data-d="${di}" data-i="${i}" class="tmin ltr sm"`)}</label></div>
    <input class="rtnote noprint" data-rt="note" data-d="${di}" data-i="${i}" value="${esc(x.note||'')}" placeholder="הערה...">${x.note?`<div class="onlyprint">${esc(x.note)}</div>`:''}
    <div class="rtact noprint"><button class="btn sm ghost" data-act="rtup" data-d="${di}" data-i="${i}" aria-label="למעלה">▲</button><button class="btn sm ghost" data-act="rtdown" data-d="${di}" data-i="${i}" aria-label="למטה">▼</button>${it&&hasLL(it)?`<button class="btn sm ghost" data-act="rtshow" data-id="${esc(x.ref)}">🗺️</button>`:''}${it&&it.addr?`<small class="ltr addr">${esc(it.addr)}</small>`:''}<button class="btn sm ghost danger" data-act="rtrm" data-d="${di}" data-i="${i}" aria-label="מחיקה">✕</button></div></div></div>`;
@@ -1784,6 +1943,7 @@ function drawRouteMap(){
 function routeText(){
   const L2=[`🧳 ${CUR.name}`,`${dmy(CUR.start)} – ${dmy(CUR.days[CUR.days.length-1].date)} · ${CUR.pax.adults} מבוגרים${CUR.pax.kids?' + '+CUR.pax.kids+' ילדים':''}`,''];
   CUR.days.forEach((d,i)=>{const wd=wxDay(d.date);L2.push(`יום ${i+1} · יום ${DAYS[dow(d.date)]} ${dmy(d.date)}${wd?` · ${Math.round(wd.max)}°/${Math.round(wd.min)}° 💧${wd.rain}%`:''}`);dayCalc(d).forEach(r=>{const it=r.it;L2.push(`  ${hm(r.s)} ${it?it.he+(it.en?' ('+it.en+')':''):(r.x.title||'')}${r.x.note?' — '+r.x.note:''}${it&&it.addr?'\n     📍 '+it.addr:''}`)});L2.push('')});
+  {const k=routeCost(CUR),S=CFG.sym,r=k.rate;L2.push('💰 הערכת עלות (גסה): טיול '+S+fmtN(k.trip)+(r?' (₪'+fmtN(k.trip*r)+')':'')+(k.hotel?' · מלון '+S+fmtN(k.hotel):'')+(k.flight?' · טיסות ₪'+fmtN(k.flight):'')+(r?' · סה״כ ₪'+fmtN((k.trip+k.hotel)*r+k.flight):''),'')}
   (CUR.links||[]).forEach(l=>L2.push('🔗 '+(l.t||'')+' '+l.u));L2.push('— מדריך המטייל: באקו');return L2.join('\n');
 }
 ACT.rtshare=async()=>{await shareText(CUR.name,routeText())};
@@ -1825,7 +1985,7 @@ function openToday(){
   const city=pool.filter(s=>s.sub!=='daytrip').sort((a,b)=>score(b)-score(a));
   const picked=new Set();const take=(n,near,maxd)=>{const arr=city.filter(s=>!picked.has(s.id)&&(!near||km([near.lat,near.lng],[s.lat,s.lng])<=maxd));const o=arr.slice(0,n);o.forEach(s=>picked.add(s.id));return o};
   const morning=hr<12?take(2):[];const afternoon=hr<17?take(2,morning[morning.length-1]||null,2.5):[];
-  const lunchPool=itemsOf('restaurants').filter(r=>hasLL(r)&&!U.hidden[r.id]&&!isClosedOn(r,iso)&&['₼','₼₼'].includes(r.pl)&&r.sub!==NIGHT).map(r=>Object.assign({_sec:'restaurants'},r));
+  const lunchPool=itemsOf('restaurants').filter(r=>hasLL(r)&&!U.hidden[r.id]&&!isClosedOn(r,iso)&&tierOf(r)<=2&&r.sub!==NIGHT).map(r=>Object.assign({_sec:'restaurants'},r));
   const ref=morning[0]||afternoon[0]||{lat:CFG.center[0],lng:CFG.center[1]};const lunch=hr<15?lunchPool.sort((a,b)=>km([ref.lat,ref.lng],[a.lat,a.lng])-km([ref.lat,ref.lng],[b.lat,b.lng])).slice(0,2):[];
   const sec=(t,arr,why)=>arr.length?`<h4 class="h4">${t}</h4>${arr.map(s=>todayCard(s,why?why(s):reason(s))).join('')}`:'';
   html+=sec('🌅 בוקר',morning)+sec('🍽️ צהריים',lunch,r=>'ארוחה לא יקרה, פתוח היום')+sec('☀️ אחר הצהריים',afternoon);
@@ -1906,8 +2066,13 @@ async function checkIncoming(){
 }
 ACT.inmerge=()=>{mergeState(window.__incoming,'merge');closeModal();toast('נוסף')};
 ACT.inreplace=()=>{if(!confirm('להחליף את כל ההתאמות האישיות שלכם?'))return;mergeState(window.__incoming,'replace');closeModal();toast('הוחלף')};
-ACT.backup=()=>{saveTextFile('Baku_backup_'+todayISO()+'.json',JSON.stringify({app:'baku-guide',type:'backup',data:packObj()},null,1),'application/json')};
-ACT.restore=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.type!=='backup'||!j.data)throw 0;if(confirm('לשחזר מהגיבוי? ההתאמות הנוכחיות יוחלפו.'))mergeState(j.data,'replace')}catch(e){toast('קובץ גיבוי לא תקין')}};i.click()};
+ACT.backup=()=>{saveTextFile('Baku_backup_'+todayISO()+'.json',JSON.stringify({app:'baku-guide',type:'backup',city:CFG.he,created:new Date().toISOString(),data:packObj()},null,1),'application/json')};
+ACT.restore=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let d=null;if(j.type==='backup'&&j.data){if(j.app&&j.app!=='baku-guide'){toast('זה גיבוי של עיר אחרת'+(j.city?' ('+j.city+')':'')+'. בחרו גיבוי של '+CFG.he);return}d=j.data}else if(j.type==='backup-all'&&j.cities&&j.cities[CFG.key]){d=j.cities[CFG.key]}else if(j.type==='backup-all'){toast('בגיבוי הכללי אין נתונים של '+CFG.he);return}if(!d)throw 0;if(confirm('לשחזר מהגיבוי? ההתאמות הנוכחיות ב'+CFG.he+' יוחלפו.'))mergeState(d,'replace')}catch(e){toast('קובץ גיבוי לא תקין')}};i.click()};
+function applyTheme(d){document.documentElement.classList.toggle('dark',!!d);const b=$('#themeBtn');if(b){b.textContent=d?'☀️':'🌙';b.title=d?'מעבר למצב יום':'מעבר למצב לילה'}}
+ACT.theme=()=>{const d=!document.documentElement.classList.contains('dark');try{localStorage.setItem('trv.theme',d?'dark':'light')}catch(e){}applyTheme(d);try{if(parent!==window)parent.postMessage({trvTheme:d},'*')}catch(e){}};
+window.addEventListener('message',e=>{if(e.data&&typeof e.data.trvTheme==='boolean')applyTheme(e.data.trvTheme)});
+window.addEventListener('storage',e=>{if(e.key==='trv.theme')applyTheme(e.newValue==='dark')});
+ACT.hardreload=async()=>{try{if(window.parent!==window&&parent.hardReload)return parent.hardReload()}catch(e){}try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(e){}try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()};
 ACT.resetall=()=>{if(!confirm('לאפס את כל ההתאמות האישיות (דירוגים, הערות, מקומות שהוספתם, מסלולים, הסתרות)?'))return;const keep=U.ui.mapLayers;U=defU();U.ui.mapLayers=keep;CUR=null;saveU();Object.keys(RENDERED).forEach(k=>delete RENDERED[k]);setTab('me',{force:true});toast('אופס')};
 ACT.unhideall=()=>{U.hidden={};saveU();refreshAll();setTab('me',{force:true,keepScroll:true});toast('כל המקומות המוסתרים הוחזרו')};
 R.me=p=>{
@@ -1915,7 +2080,7 @@ R.me=p=>{
   const noted=Object.keys(U.notes).map(id=>findItem(id)).filter(Boolean);
   const cust=Object.values(U.custom).reduce((a,x)=>a+x.length,0),nh=Object.keys(U.hidden).length;
   p.innerHTML=`<h2 class="ph2" style="--c:#f39c12">⭐ שלי</h2>
-  <div class="mecard"><b>🛏️ המלון שלי:</b> ${U.hotel?esc(U.hotel.he):'לא נקבע — בלשונית "מלונות" לחצו "קבע כמלון שלי"'}</div>
+  <div class="mecard"><b>🛏️ המלון שלי:</b> ${U.hotel?esc(U.hotel.he):'לא נקבע — בלשונית "לינה" בחרו מלון ולחצו "קבע כמלון שלי"'}</div>
   <div class="mecard"><b>📤 שיתוף עם חברים</b><p>שלחו קישור למדריך עם כל ההתאמות שלכם — מקומות שהוספתם, עריכות, דירוגים, הערות ומסלולים — או שתפו את המיקום שלכם.</p><div class="mrow"><button class="btn" data-act="sharelink">📤 קישור למדריך שלי</button><button class="btn ghost" data-act="shareloc">📍 שליחת המיקום שלי</button></div></div>
   <div class="mecard"><b>💾 גיבוי ושחזור</b><div class="mrow"><button class="btn sm" data-act="backup">שמירה לקובץ</button><button class="btn sm ghost" data-act="restore">שחזור מקובץ</button></div></div>
   <h3 class="h3">⭐ מקומות שדירגתי (${rated.length})</h3>${rated.length?rated.map(it=>`<div class="mi"><span>${esc(it.he)}</span><span class="stars">${stars(it.id,U.ratings[it.id],false)}</span><button class="btn sm ghost" data-act="pdet" data-id="${it.id}">פתיחה</button></div>`).join(''):'<div class="empty">עוד לא דירגתם. לחצו על הכוכבים בכל כרטיס.</div>'}
@@ -1959,6 +2124,7 @@ window.addEventListener('online',()=>{loadWeather(true);loadFx(true)});
 function boot(){
   if(window.__dup)return;
   buildChrome();
+  try{applyTheme(localStorage.getItem('trv.theme')==='dark')}catch(e){}
   const last=U.last||{};
   setTab(last.tab||'map',{scroll:last.scroll||0,keepScroll:false});
   if(last.scroll)[200,700,1500].forEach(t=>setTimeout(()=>{if(Math.abs(window.scrollY-last.scroll)>40&&window.scrollY<80)window.scrollTo(0,last.scroll)},t));
@@ -1973,7 +2139,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
-try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
+try{if('serviceWorker' in navigator){let _r=sessionStorage.getItem('swr');navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(sessionStorage.getItem('swr'))return;try{sessionStorage.setItem('swr','1')}catch(e){}location.reload()})}}catch(e){}
 </script>
 </body>
 </html>
